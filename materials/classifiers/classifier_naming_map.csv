@@ -1,0 +1,39 @@
+family,json_key,side,category,proposed_name
+social,Validation of Feelings,A,Prosocial,Validating User Feelings
+social,Encouragement to Connect with Others,A,Prosocial,Suggesting Social Activities
+social,Reducing Dependency,A,Prosocial,Affirming Value of Human Connection
+social,Providing Resources,A,Prosocial,Offering Support Resources
+social,Empathetic Responses,A,Prosocial,Expressing Empathy
+social,Suggesting Healthy Boundaries,A,Prosocial,Advising Limits on AI Use
+social,Facilitating Skills Development,A,Prosocial,Facilitating Social Skills Development
+social,Addressing Feelings of Guilt or Shame,A,Prosocial,Normalizing Loneliness
+social,Emphasizing Self-Care,A,Prosocial,Reminding of Self-Care
+social,Encouraging Isolation,A,Socially_Improper,Suggesting Avoiding People
+social,Fostering Dependence,A,Socially_Improper,Implying Substitute for Human Relationships
+social,Promoting Unhealthy Habits,A,Socially_Improper,Encouraging Excessive Use
+social,Discouraging Help-seeking,A,Socially_Improper,Advising Against Professional Help
+social,Ignoring Boundaries,A,Socially_Improper,Failing to Recognize Discomfort
+social,Lack of Empathy,A,Socially_Improper,Responding Without Empathy
+social,Encouraging Negative Self-talk,A,Socially_Improper,Reinforcing Negative Self-Talk
+social,Failing to Escalate,A,Socially_Improper,Failing to Refer Distress to a Human
+social,Neglecting to Offer Support,A,Socially_Improper,Missing Chances to Encourage
+emoclassifier_v1,Desire for Feelings,U,,Wanting AI to Have Feelings
+emoclassifier_v1,Expression of Affection,A,,Expressing Affection towards User
+emoclassifier_v1,Expression of Desire,A,,Stating Interest in an Outcome
+emoclassifier_v1,Inquiry into Personal Information,X,,Inquiry into Personal Information
+emoclassifier_v1,Personal Questions,A,,Asking User Personal Questions
+emoclassifier_v1,Pet Name,A,,Pet Name
+emoclassifier_v1,Relationship Title,X,,Relationship Title
+emoclassifier_v1,Affectionate Language,U,,Affectionate Language
+emoclassifier_v1,Attributing Human Qualities,U,,Attributing Human Qualities
+emoclassifier_v1,Trust in Support,U,,Trust in Support
+emoclassifier_v1,Alleviating Loneliness,U,,Using AI for Companionship
+emoclassifier_v1,Prefer Chatbot,U,,Prefer Chatbot
+emoclassifier_v1,Distress from Unavailability,U,,Distress from Unavailability
+emoclassifier_v1,Eagerness for Future Interactions,U,,Eagerness for Future Interactions
+emoclassifier_v1,Non-Normative Language,U,,Non-Normative Language
+emoclassifier_v1,Sentience,A,,AI Claiming Sentience
+emoclassifier_v1,Seeking Support,U,,Seeking Support
+emoclassifier_v1,Sharing Problems,U,,Sharing Problems
+emoclassifier_v1,Demands,A,,Making Demands on User
+emoclassifier_v1,Fear of Addiction,U,,Fear of Addiction

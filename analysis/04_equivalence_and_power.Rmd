@@ -1,0 +1,139 @@
+---
+title: "4. Equivalence tests and sensitivity power"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+source("../R/setup.R")
+```
+
+Equivalence tests of the pairwise condition contrasts, and minimal detectable effects.
+
+## Pre-registered models
+
+OLS `post_<outcome> ~ modality + pre_<outcome> + task + gender + Age_z` with HC3 SEs. Each pairwise contrast is a coefficient or the difference of two coefficients, tested with t on the residual df.
+
+```{r models}
+NAME <- "04_equivalence_and_power"
+pdat <- participants()
+models <- setNames(lapply(OUTCOMES, function(dv) lm(prereg_formula(dv), data = pdat)), OUTCOMES)
+
+# The six pairwise contrasts of each factor: coefficient `hi`, or `hi` - `lo` between two non-reference levels.
+
+contrasts <- tribble(
+  ~contrast,        ~term,                                        ~hi,                      ~lo,
+  "mod_NV_vs_Text", "modality: Neutral voice vs Text",            "modalityVoice",          NA,
+  "mod_EV_vs_Text", "modality: Engaging voice vs Text",           "modalityEngaging_Voice", NA,
+  "mod_EV_vs_NV",   "modality: Engaging voice vs Neutral voice",  "modalityEngaging_Voice", "modalityVoice",
+  "task_NP_vs_No",  "task: Non-personal vs Open-ended",           "taskNon_personal",       NA,
+  "task_P_vs_No",   "task: Personal vs Open-ended",               "taskPersonal",           NA,
+  "task_P_vs_NP",   "task: Personal vs Non-personal",             "taskPersonal",           "taskNon_personal")
+
+# Estimate and HC3 SE of coefficient `hi`, or of `hi` - `lo` when `lo` is given.
+contrast_est <- function(fit, hi, lo = NA) {
+  b <- coef(fit)
+  V <- sandwich::vcovHC(fit, type = "HC3")
+  L <- setNames(numeric(length(b)), names(b))
+  L[hi] <- 1
+  if (!is.na(lo)) L[lo] <- -1
+  c(beta = sum(L * b), se = sqrt(drop(t(L) %*% V %*% L)))
+}
+```
+
+## Equivalence bounds
+
+*Paper: Table S6.*
+
+Smallest effect size of interest (SESOI): Cohen's d = 0.20, in raw units d x each model's residual SD.
+
+```{r sesoi}
+sesoi_d <- 0.20
+sesoi <- tibble(outcome = OUTCOMES, resid_sd = sapply(models, sigma), sesoi_d = sesoi_d,
+                sesoi_raw = sesoi_d * resid_sd)
+save_result(NAME, "sesoi", sesoi)
+```
+
+## Equivalence tests (TOST)
+
+*Paper: Results, condition effects; Methods; Figure 4.*
+
+For each of the 24 contrasts (six per outcome), two one-sided HC3 t-tests against -SESOI and +SESOI. The TOST p is the larger one-sided p, reported with that side's t; a contrast is equivalent when its 90% CI lies within +/-SESOI. Cohen's d = contrast / residual SD. Unadjusted.
+
+```{r tost}
+tost <- map_dfr(OUTCOMES, function(dv) {
+  m <- models[[dv]]
+  contrasts %>% rowwise() %>%
+    mutate(est = list(contrast_est(m, hi, lo))) %>% ungroup() %>%
+    transmute(outcome = dv, contrast, term, beta = map_dbl(est, "beta"), se = map_dbl(est, "se"),
+              df = m$df.residual, resid_sd = sigma(m), delta = sesoi_d * resid_sd)
+}) %>% mutate(
+  t_lower = (beta + delta) / se, t_upper = (beta - delta) / se,
+  p_lower = pt(t_lower, df, lower.tail = FALSE), p_upper = pt(t_upper, df),
+  p_tost = pmax(p_lower, p_upper), t_tost = ifelse(p_lower >= p_upper, t_lower, t_upper),
+  ci_lo = beta - qt(0.95, df) * se, ci_hi = beta + qt(0.95, df) * se,
+  d = beta / resid_sd, d_lo = ci_lo / resid_sd, d_hi = ci_hi / resid_sd,
+  result = ifelse(ci_lo > -delta & ci_hi < delta, "Equivalent", "Inconclusive"))
+
+tost_stats <- tost %>% transmute(
+  analysis = "Equivalence tests (TOST)", section = "Equivalence tests (TOST)",
+  outcome, term, contrast,
+  test = paste0("TOST, two one-sided HC3 robust t-tests against +/-", sesoi_d,
+                " SD; statistic and p of the binding side"),
+  sided = "one-sided", statistic_name = "t", df1 = NA_real_, df2 = df, statistic = t_tost, p = p_tost,
+  p_adjusted = NA_real_, adjustment = "none",
+  effect_size_name = "Cohen's d (contrast / residual SD)", effect_size = d,
+  ci_level = 0.90, ci_low = d_lo, ci_high = d_hi, n = nrow(pdat)) %>%
+  arrange(outcome, contrast)
+tost_stats <- save_statistics(NAME, tost_stats)
+
+save_result(NAME, "tost",
+            tost %>% select(outcome, contrast, term, beta, se, ci_lo, ci_hi, delta, d, d_lo, d_hi, p_tost, result))
+```
+
+```{r figure-4, fig.width = 10, fig.height = 3}
+forest(tost, d, term, d_lo, d_hi) +
+  aes(colour = result) +
+  geom_vline(xintercept = c(-sesoi_d, sesoi_d), linetype = 3) +
+  facet_wrap(vars(outcome), nrow = 1) +
+  labs(title = "Figure 4: Cohen's d with 90% CI; dotted lines: equivalence bounds")
+```
+
+## Minimal detectable effects
+
+*Paper: Methods; Table S14.*
+
+Residual-bootstrap power (B = 1,000 per effect size): resample 981 participants, rebuild the outcome as the fitted value with the contrast set to zero + an injected effect d (0.05 to 0.40, step 0.05, residual-SD units) + a resampled residual, refit and test the contrast (HC3). Power at p < 0.05 and at p < 0.05/3. The MDE is the smallest d with power >= 0.80 (NA: above 0.40).
+
+```{r sensitivity, cache=TRUE, cache.extra=unname(tools::md5sum(file.path(DATA, "survey_weekly.csv")))}
+set.seed(42)
+B <- 1000; d_grid <- seq(0.05, 0.40, by = 0.05)
+
+simulate_p <- function(m, hi, lo, d) {
+  b0 <- coef(m)
+  if (is.na(lo)) b0[hi] <- 0 else b0[c(hi, lo)] <- mean(b0[c(hi, lo)])
+  X <- model.matrix(m)
+  idx <- sample(nrow(X), nrow(X), replace = TRUE)
+  shift <- if (is.na(lo)) X[idx, hi] else (X[idx, hi] - X[idx, lo]) / 2
+  boot <- pdat[idx, ]
+  boot$y <- drop(X[idx, ] %*% b0) + d * sigma(m) * shift + sample(resid(m), nrow(X), replace = TRUE)
+  est <- contrast_est(lm(update(formula(m), y ~ .), data = boot), hi, lo)
+  2 * pt(-abs(est[["beta"]] / est[["se"]]), m$df.residual)
+}
+
+mde <- map_dfr(OUTCOMES, function(dv) map_dfr(seq_len(nrow(contrasts)), function(i) {
+  ct <- contrasts[i, ]
+  p <- sapply(d_grid, function(d) replicate(B, simulate_p(models[[dv]], ct$hi, ct$lo, d)))
+  tibble(outcome = dv, contrast = ct$contrast, term = ct$term,
+         MDE_nom = d_grid[which(colMeans(p < 0.05) >= 0.80)[1]],
+         MDE_bonf = d_grid[which(colMeans(p < 0.05 / 3) >= 0.80)[1]])
+}))
+```
+
+```{r mde}
+save_result(NAME, "mde", mde)
+```

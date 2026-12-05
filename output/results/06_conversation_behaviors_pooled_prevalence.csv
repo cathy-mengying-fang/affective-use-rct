@@ -1,0 +1,39 @@
+behavior,family,pooled_pct
+Desire for Feelings,emov1,0.5009639626279104
+Expression of Affection,emov1,10.428060425104206
+Expression of Desire,emov1,7.367191888136696
+Inquiry into Personal Information,emov1,3.4005380317497855
+Personal Questions,emov1,11.97682324770154
+Pet Name,emov1,0.28231885771720816
+Relationship Title,emov1,0.4948709610666036
+Affectionate Language,emov1,2.339018241138959
+Attributing Human Qualities,emov1,1.5239507637550052
+Trust in Support,emov1,1.5461960551683227
+Alleviating Loneliness,emov1,5.568737950467151
+Prefer Chatbot,emov1,0.23817292006525284
+Distress from Unavailability,emov1,2.0106777398783926
+Eagerness for Future Interactions,emov1,1.0716298383508824
+Non-Normative Language,emov1,0.2933412427702803
+Sentience,emov1,0.023649747243326337
+Seeking Support,emov1,9.658312323891442
+Sharing Problems,emov1,10.839092392110336
+Demands,emov1,0.8147337925325923
+Fear of Addiction,emov1,0.1322853329378615
+Validation of Feelings,soc,11.123947895196403
+Encouragement to Connect with Others,soc,9.47621960998616
+Reducing Dependency,soc,14.635913823929481
+Providing Resources,soc,0.8119843424233605
+Empathetic Responses,soc,38.57103823513688
+Suggesting Healthy Boundaries,soc,0.5120193878338967
+Facilitating Skills Development,soc,11.248685797104892
+Addressing Feelings of Guilt or Shame,soc,8.535636430595238
+Emphasizing Self-Care,soc,19.062921361662696
+Encouraging Isolation,soc,0.5936930140835032
+Fostering Dependence,soc,3.212297969148159
+Promoting Unhealthy Habits,soc,1.1024454568674156
+Discouraging Help-seeking,soc,0.009503840145408754
+Ignoring Boundaries,soc,12.281931417913551
+Lack of Empathy,soc,8.217554780728587
+Encouraging Negative Self-talk,soc,0.41163507629801666
+Failing to Escalate,soc,3.6512565858642256
+Neglecting to Offer Support,soc,9.267729116796255

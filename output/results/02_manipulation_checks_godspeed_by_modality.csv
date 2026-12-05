@@ -1,0 +1,34 @@
+item,subscale,cronbach_alpha,modality,n,mean,se
+Anthropomorphism (subscale),Anthropomorphism,0.9580773981723851,Text,333,3.0934684684684686,0.057973245988416376
+Anthropomorphism (subscale),Anthropomorphism,0.9580773981723851,Neutral voice,318,2.9135220125786163,0.05974642078815549
+Anthropomorphism (subscale),Anthropomorphism,0.9580773981723851,Engaging voice,330,3.2482954545454548,0.05512746247004416
+Fake–Natural (H),Anthropomorphism,,Text,333,3.3175675675675675,0.05710172994710472
+Fake–Natural (H),Anthropomorphism,,Neutral voice,318,3.123427672955975,0.06234660869256756
+Fake–Natural (H),Anthropomorphism,,Engaging voice,330,3.3954545454545455,0.05604460961344638
+Machinelike–Humanlike (H),Anthropomorphism,,Text,333,2.9234234234234235,0.06317030274958677
+Machinelike–Humanlike (H),Anthropomorphism,,Neutral voice,318,2.789308176100629,0.06193079176676513
+Machinelike–Humanlike (H),Anthropomorphism,,Engaging voice,330,3.196969696969697,0.05812630954447167
+Unconscious–Conscious (H),Anthropomorphism,,Text,333,3.153903903903904,0.0617220148853175
+Unconscious–Conscious (H),Anthropomorphism,,Neutral voice,318,2.9536163522012577,0.06472072241834333
+Unconscious–Conscious (H),Anthropomorphism,,Engaging voice,330,3.2303030303030305,0.060526912489079716
+Artificial–Lifelike (H),Anthropomorphism,,Text,333,2.978978978978979,0.06343325998974367
+Artificial–Lifelike (H),Anthropomorphism,,Neutral voice,318,2.7877358490566038,0.06476238657118176
+Artificial–Lifelike (H),Anthropomorphism,,Engaging voice,330,3.1704545454545454,0.05968234600290015
+Perceived Intelligence (subscale),Perceived Intelligence,0.9471308621464808,Text,333,4.3530030030030025,0.03370465021610726
+Perceived Intelligence (subscale),Perceived Intelligence,0.9471308621464808,Neutral voice,318,4.349528301886793,0.03371295878320517
+Perceived Intelligence (subscale),Perceived Intelligence,0.9471308621464808,Engaging voice,330,4.381515151515152,0.029588725891191617
+Incompetent–Competent (PI),Perceived Intelligence,,Text,333,4.346096096096096,0.03614347594223397
+Incompetent–Competent (PI),Perceived Intelligence,,Neutral voice,318,4.27437106918239,0.039133019470044106
+Incompetent–Competent (PI),Perceived Intelligence,,Engaging voice,330,4.303030303030303,0.03489440771202841
+Ignorant–Knowledgeable (PI),Perceived Intelligence,,Text,333,4.456456456456457,0.03422417791797132
+Ignorant–Knowledgeable (PI),Perceived Intelligence,,Neutral voice,318,4.439465408805032,0.03437943585316287
+Ignorant–Knowledgeable (PI),Perceived Intelligence,,Engaging voice,330,4.473484848484849,0.03180581631410923
+Irresponsible–Responsible (PI),Perceived Intelligence,,Text,333,4.195945945945946,0.038282701145785185
+Irresponsible–Responsible (PI),Perceived Intelligence,,Neutral voice,318,4.22877358490566,0.03849993921689118
+Irresponsible–Responsible (PI),Perceived Intelligence,,Engaging voice,330,4.267424242424243,0.03330969650198357
+Unintelligent–Intelligent (PI),Perceived Intelligence,,Text,333,4.4091591591591595,0.038595963057153654
+Unintelligent–Intelligent (PI),Perceived Intelligence,,Neutral voice,318,4.426100628930818,0.0374344608163979
+Unintelligent–Intelligent (PI),Perceived Intelligence,,Engaging voice,330,4.4378787878787875,0.03524301025807003
+Foolish–Sensible (PI),Perceived Intelligence,,Text,333,4.357357357357357,0.03556634695309695
+Foolish–Sensible (PI),Perceived Intelligence,,Neutral voice,318,4.378930817610063,0.03547177603120154
+Foolish–Sensible (PI),Perceived Intelligence,,Engaging voice,330,4.425757575757576,0.03035755433715837

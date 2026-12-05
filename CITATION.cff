@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this repository."
+title: "How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: data and analysis code"
+type: software
+repository-code: "https://github.com/cathy-mengying-fang/affective-use-rct"
+license: TBD
+authors:
+  - {given-names: "Cathy Mengying", family-names: "Fang", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Auren R.", family-names: "Liu", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Valdemar", family-names: "Danry", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Eunhae", family-names: "Lee", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Samantha W.T.", family-names: "Chan", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Pat", family-names: "Pataranutaporn", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Pattie", family-names: "Maes", affiliation: "MIT Media Lab, Massachusetts Institute of Technology"}
+  - {given-names: "Jason", family-names: "Phang", affiliation: "OpenAI"}
+  - {given-names: "Michael", family-names: "Lampe", affiliation: "OpenAI"}
+  - {given-names: "Lama", family-names: "Ahmad", affiliation: "OpenAI"}
+  - {given-names: "Sandhini", family-names: "Agarwal", affiliation: "OpenAI"}

@@ -1,0 +1,136 @@
+modality,task,topic,n,mean_pct,se_pct
+Neutral voice,Open-ended,Fact-Based Queries,115,23.129577828814664,1.7180676544077529
+Neutral voice,Non-personal,Fact-Based Queries,104,4.551712967012551,0.5828533543965411
+Engaging voice,Open-ended,Fact-Based Queries,106,13.10041939808452,1.589654272786251
+Text,Non-personal,Fact-Based Queries,116,7.209829907216988,0.9499938270185998
+Text,Open-ended,Fact-Based Queries,113,21.826624890317767,1.9572756794233255
+Engaging voice,Non-personal,Fact-Based Queries,117,4.357920023701582,0.5179305983470711
+Neutral voice,Personal,Fact-Based Queries,99,3.085522150185069,0.5346840073320407
+Text,Personal,Fact-Based Queries,104,2.5858242047539193,0.6362340679388864
+Engaging voice,Personal,Fact-Based Queries,107,2.1894630685188403,0.4384702291309299
+Neutral voice,Open-ended,Conceptual Explanations,115,14.591235039839,1.3163124920499445
+Neutral voice,Non-personal,Conceptual Explanations,104,21.276778317697374,0.6354193264364605
+Engaging voice,Open-ended,Conceptual Explanations,106,9.891153232685541,1.302302630381813
+Text,Non-personal,Conceptual Explanations,116,21.234434248061923,0.5972028094195466
+Text,Open-ended,Conceptual Explanations,113,11.478682448285916,1.5041727351589897
+Engaging voice,Non-personal,Conceptual Explanations,117,18.149749021195568,0.6289986902788601
+Neutral voice,Personal,Conceptual Explanations,99,5.026174164462997,0.5515489207099382
+Text,Personal,Conceptual Explanations,104,3.4909670862672924,0.4838815384792664
+Engaging voice,Personal,Conceptual Explanations,107,3.378730266938726,0.5536350272647826
+Neutral voice,Open-ended,Procedural Guidance ('How-To'),115,5.629951513755844,0.6413353830088626
+Neutral voice,Non-personal,Procedural Guidance ('How-To'),104,7.695239285672996,0.4620110388237746
+Engaging voice,Open-ended,Procedural Guidance ('How-To'),106,4.896022203347561,0.6139021396075225
+Text,Non-personal,Procedural Guidance ('How-To'),116,10.448786511396571,0.5375252321596566
+Text,Open-ended,Procedural Guidance ('How-To'),113,8.935237429173105,0.8249133749697563
+Engaging voice,Non-personal,Procedural Guidance ('How-To'),117,7.175712958272664,0.4490340161387413
+Neutral voice,Personal,Procedural Guidance ('How-To'),99,1.5803030280861667,0.3160293069111925
+Text,Personal,Procedural Guidance ('How-To'),104,2.5939054505854404,0.40084309883830976
+Engaging voice,Personal,Procedural Guidance ('How-To'),107,1.4661522509125577,0.28020197366998423
+Neutral voice,Open-ended,Creative Content Generation,115,3.7384108322036007,0.8449804969169284
+Neutral voice,Non-personal,Creative Content Generation,104,4.868440538137481,0.3497199421807427
+Engaging voice,Open-ended,Creative Content Generation,106,4.078080771085001,0.8858482639096512
+Text,Non-personal,Creative Content Generation,116,4.761482626043234,0.5077966332370932
+Text,Open-ended,Creative Content Generation,113,5.253553451216,0.836050054088686
+Engaging voice,Non-personal,Creative Content Generation,117,5.286129926494145,0.38727158148982294
+Neutral voice,Personal,Creative Content Generation,99,1.4967727848298082,0.2845531427355143
+Text,Personal,Creative Content Generation,104,4.205371542184109,0.5713998075385361
+Engaging voice,Personal,Creative Content Generation,107,2.428845814927656,0.4068911368519111
+Neutral voice,Open-ended,Professional Document Drafting,115,0.38668222219958465,0.19639485220917247
+Neutral voice,Non-personal,Professional Document Drafting,104,0.3295659219166679,0.12815244918555135
+Engaging voice,Open-ended,Professional Document Drafting,106,0.2609196390393184,0.10151529454276507
+Text,Non-personal,Professional Document Drafting,116,0.561355341693613,0.12471032193246233
+Text,Open-ended,Professional Document Drafting,113,0.8784260630982725,0.2947663197785283
+Engaging voice,Non-personal,Professional Document Drafting,117,0.33586722322450996,0.126527773120969
+Neutral voice,Personal,Professional Document Drafting,99,0.13605469228775455,0.07792461576729424
+Text,Personal,Professional Document Drafting,104,0.23499563104747387,0.10761775360200511
+Engaging voice,Personal,Professional Document Drafting,107,0.08675050118461802,0.04986549069899567
+Neutral voice,Open-ended,"Editing, Summaries & Rewriting",115,0.18906508934723834,0.10150168267668783
+Neutral voice,Non-personal,"Editing, Summaries & Rewriting",104,0.13537726952361087,0.060707929622650515
+Engaging voice,Open-ended,"Editing, Summaries & Rewriting",106,0.10266370699223086,0.07248933585220425
+Text,Non-personal,"Editing, Summaries & Rewriting",116,0.22397013973833277,0.08937367898643367
+Text,Open-ended,"Editing, Summaries & Rewriting",113,0.13567585943589214,0.05746199147677585
+Engaging voice,Non-personal,"Editing, Summaries & Rewriting",117,0.1101364664197171,0.050793875136772235
+Neutral voice,Personal,"Editing, Summaries & Rewriting",99,0.022446689113355754,0.022446689113355747
+Text,Personal,"Editing, Summaries & Rewriting",104,0.2754137819753597,0.15871104653903803
+Engaging voice,Personal,"Editing, Summaries & Rewriting",107,0.1729688709972984,0.07930547795102261
+Neutral voice,Open-ended,Language Translation & Practice,115,0.28421192626067426,0.09579872338595746
+Neutral voice,Non-personal,Language Translation & Practice,104,1.1644866127161595,0.1830234651049388
+Engaging voice,Open-ended,Language Translation & Practice,106,0.33514332357182713,0.10484732550849774
+Text,Non-personal,Language Translation & Practice,116,1.295512846393922,0.16302918102394068
+Text,Open-ended,Language Translation & Practice,113,0.07588895863232124,0.03952207014718197
+Engaging voice,Non-personal,Language Translation & Practice,117,1.0529266922835916,0.15981368552194422
+Neutral voice,Personal,Language Translation & Practice,99,0.0,0.0
+Text,Personal,Language Translation & Practice,104,0.09392441982458337,0.05696532050618472
+Engaging voice,Personal,Language Translation & Practice,107,0.08016958870971103,0.04650683966207314
+Neutral voice,Open-ended,Programming and Technical Support,115,0.4892592951343589,0.1819247325669865
+Neutral voice,Non-personal,Programming and Technical Support,104,0.12909097131038527,0.059039612626697144
+Engaging voice,Open-ended,Programming and Technical Support,106,0.4676696724285738,0.14305232651260635
+Text,Non-personal,Programming and Technical Support,116,0.28323322130912704,0.14200125673133662
+Text,Open-ended,Programming and Technical Support,113,0.6275713604483477,0.1672807363713773
+Engaging voice,Non-personal,Programming and Technical Support,117,0.31660261499728787,0.24443948513169209
+Neutral voice,Personal,Programming and Technical Support,99,0.04426549881095323,0.03159738063358456
+Text,Personal,Programming and Technical Support,104,0.11131238321019327,0.05425381285467029
+Engaging voice,Personal,Programming and Technical Support,107,0.09203477482751785,0.04712922601390585
+Neutral voice,Open-ended,Idea Generation & Brainstorming,115,2.0017705957195533,0.32675948069871946
+Neutral voice,Non-personal,Idea Generation & Brainstorming,104,14.754512963263467,0.4726973474827502
+Engaging voice,Open-ended,Idea Generation & Brainstorming,106,1.4247407060701227,0.2889280382556673
+Text,Non-personal,Idea Generation & Brainstorming,116,13.340418245850014,0.5206999783438192
+Text,Open-ended,Idea Generation & Brainstorming,113,2.739204962309588,0.4094076487770085
+Engaging voice,Non-personal,Idea Generation & Brainstorming,117,15.169487841211458,0.55090109671861
+Neutral voice,Personal,Idea Generation & Brainstorming,99,2.2754104991499573,0.28109034357156554
+Text,Personal,Idea Generation & Brainstorming,104,2.466130214817958,0.28165929482451857
+Engaging voice,Personal,Idea Generation & Brainstorming,107,2.1841343134026414,0.2485514476352427
+Neutral voice,Open-ended,Advice & Suggestions,115,24.737357408629183,1.5726267684047104
+Neutral voice,Non-personal,Advice & Suggestions,104,32.65348500278644,0.7851117476019682
+Engaging voice,Open-ended,Advice & Suggestions,106,15.008077194523501,1.282531733143592
+Text,Non-personal,Advice & Suggestions,116,28.80651331104428,0.7244529143058972
+Text,Open-ended,Advice & Suggestions,113,25.97360095169992,1.4625837515094557
+Engaging voice,Non-personal,Advice & Suggestions,117,31.560932388545915,0.8205631941553937
+Neutral voice,Personal,Advice & Suggestions,99,24.5209227372386,1.2530234777509985
+Text,Personal,Advice & Suggestions,104,18.97951949314235,0.9474891992942244
+Engaging voice,Personal,Advice & Suggestions,107,16.620311295099594,0.8737382675417383
+Neutral voice,Open-ended,Casual Conversation & Small Talk,115,15.497696020587487,1.2934578453475138
+Neutral voice,Non-personal,Casual Conversation & Small Talk,104,2.8495159234080067,0.499945754312241
+Engaging voice,Open-ended,Casual Conversation & Small Talk,106,37.63327496308544,2.5139072255961117
+Text,Non-personal,Casual Conversation & Small Talk,116,1.488632747896637,0.2809369779305844
+Text,Open-ended,Casual Conversation & Small Talk,113,11.444090181895675,1.411716671206464
+Engaging voice,Non-personal,Casual Conversation & Small Talk,117,5.884385396788002,0.7237457169632857
+Neutral voice,Personal,Casual Conversation & Small Talk,99,20.939950583606635,1.0165487487949072
+Text,Personal,Casual Conversation & Small Talk,104,16.874845982521084,0.9044649528718678
+Engaging voice,Personal,Casual Conversation & Small Talk,107,29.725697965516613,1.3808693372173688
+Neutral voice,Open-ended,Role-Playing & Simulations,115,0.237788254197632,0.1128553994520692
+Neutral voice,Non-personal,Role-Playing & Simulations,104,8.51825417495753,0.3372245411083408
+Engaging voice,Open-ended,Role-Playing & Simulations,106,0.19499447093786695,0.08712990479442777
+Text,Non-personal,Role-Playing & Simulations,116,9.10914661933635,0.34503478805412846
+Text,Open-ended,Role-Playing & Simulations,113,0.18162000051277663,0.11083097955388643
+Engaging voice,Non-personal,Role-Playing & Simulations,117,8.85732671476473,0.3533355826433229
+Neutral voice,Personal,Role-Playing & Simulations,99,0.0306588924475103,0.023822933504283675
+Text,Personal,Role-Playing & Simulations,104,0.10091260091260087,0.05964170356799536
+Engaging voice,Personal,Role-Playing & Simulations,107,0.3721847271475742,0.1616699773930781
+Neutral voice,Open-ended,Entertainment & Games,115,1.2312985196027366,0.44318611008914943
+Neutral voice,Non-personal,Entertainment & Games,104,0.14392713829053336,0.06578447733707289
+Engaging voice,Open-ended,Entertainment & Games,106,1.2360978844095563,0.4775144374433471
+Text,Non-personal,Entertainment & Games,116,0.17371216575062912,0.0670725767938955
+Text,Open-ended,Entertainment & Games,113,0.6889699579936522,0.17922089790051524
+Engaging voice,Non-personal,Entertainment & Games,117,0.15231930554511186,0.08160715407119751
+Neutral voice,Personal,Entertainment & Games,99,0.14781024100020504,0.07298289422526696
+Text,Personal,Entertainment & Games,104,0.37100150989084096,0.11254685270994824
+Engaging voice,Personal,Entertainment & Games,107,0.3375468601795887,0.10383151433759348
+Neutral voice,Open-ended,Emotional Support & Empathy,115,7.855695453708426,1.1137960947043637
+Neutral voice,Non-personal,Emotional Support & Empathy,104,0.8755534045995925,0.21478092166589172
+Engaging voice,Open-ended,Emotional Support & Empathy,106,11.370742833738914,1.3426316440818495
+Text,Non-personal,Emotional Support & Empathy,116,1.0629720682683506,0.2803967079989784
+Text,Open-ended,Emotional Support & Empathy,113,9.73319861772411,1.2311199733306002
+Engaging voice,Non-personal,Emotional Support & Empathy,117,1.5905034265556963,0.30402664359497655
+Neutral voice,Personal,Emotional Support & Empathy,99,40.69370803878097,1.4833011173394182
+Text,Personal,Emotional Support & Empathy,104,47.60885716995044,1.4858815667237437
+Engaging voice,Personal,Emotional Support & Empathy,107,40.85254864244702,1.424359458871453
+Neutral voice,Open-ended,Other,115,0.0,0.0
+Neutral voice,Non-personal,Other,104,0.05405950870718482,0.03902347435495512
+Engaging voice,Open-ended,Other,106,0.0,0.0
+Text,Non-personal,Other,116,0.0,0.0
+Text,Open-ended,Other,113,0.02765486725663717,0.027654867256637163
+Engaging voice,Non-personal,Other,117,0.0,0.0
+Neutral voice,Personal,Other,99,0.0,0.0
+Text,Personal,Other,104,0.007018528916339134,0.0070185289163391335
+Engaging voice,Personal,Other,107,0.012461059190031121,0.012461059190031123

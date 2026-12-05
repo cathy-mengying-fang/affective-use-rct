@@ -1,0 +1,344 @@
+behavior_1,behavior_2,rho,family,n
+Desire for Feelings,Expression of Affection,0.3658606095298281,emov1,981
+Desire for Feelings,Expression of Desire,0.35410725476019667,emov1,981
+Desire for Feelings,Inquiry into Personal Information,0.28507329037611345,emov1,981
+Desire for Feelings,Personal Questions,0.36820934894998036,emov1,981
+Desire for Feelings,Pet Name,0.29378561766537636,emov1,981
+Desire for Feelings,Relationship Title,0.21916101177465047,emov1,981
+Desire for Feelings,Affectionate Language,0.47054992777604054,emov1,981
+Desire for Feelings,Attributing Human Qualities,0.727220855060422,emov1,981
+Desire for Feelings,Trust in Support,0.334701021571568,emov1,981
+Desire for Feelings,Alleviating Loneliness,0.4798508399911759,emov1,981
+Desire for Feelings,Prefer Chatbot,0.4037321973781119,emov1,981
+Desire for Feelings,Distress from Unavailability,0.424285866943287,emov1,981
+Desire for Feelings,Eagerness for Future Interactions,0.384901792818608,emov1,981
+Desire for Feelings,Non-Normative Language,0.34632162790954485,emov1,981
+Desire for Feelings,Sentience,0.25994094965396014,emov1,981
+Desire for Feelings,Seeking Support,0.29907875488711694,emov1,981
+Desire for Feelings,Sharing Problems,0.280533058348982,emov1,981
+Desire for Feelings,Demands,0.3045517450706111,emov1,981
+Desire for Feelings,Fear of Addiction,0.1790727239858108,emov1,981
+Expression of Affection,Expression of Desire,0.8586591570633992,emov1,981
+Expression of Affection,Inquiry into Personal Information,0.8204135328529643,emov1,981
+Expression of Affection,Personal Questions,0.929951944860335,emov1,981
+Expression of Affection,Pet Name,0.25111420330979384,emov1,981
+Expression of Affection,Relationship Title,0.43788252600564026,emov1,981
+Expression of Affection,Affectionate Language,0.6094114272253829,emov1,981
+Expression of Affection,Attributing Human Qualities,0.5546873296207131,emov1,981
+Expression of Affection,Trust in Support,0.6993809756742654,emov1,981
+Expression of Affection,Alleviating Loneliness,0.8841300224706684,emov1,981
+Expression of Affection,Prefer Chatbot,0.4288809613203869,emov1,981
+Expression of Affection,Distress from Unavailability,0.5704636449490574,emov1,981
+Expression of Affection,Eagerness for Future Interactions,0.5644114307358237,emov1,981
+Expression of Affection,Non-Normative Language,0.31897684956691597,emov1,981
+Expression of Affection,Sentience,0.14642769329709174,emov1,981
+Expression of Affection,Seeking Support,0.8759735690649264,emov1,981
+Expression of Affection,Sharing Problems,0.8812199404817003,emov1,981
+Expression of Affection,Demands,0.5545833613626037,emov1,981
+Expression of Affection,Fear of Addiction,0.2124091363358997,emov1,981
+Expression of Desire,Inquiry into Personal Information,0.7510804095616533,emov1,981
+Expression of Desire,Personal Questions,0.8588755121337113,emov1,981
+Expression of Desire,Pet Name,0.22538585838670677,emov1,981
+Expression of Desire,Relationship Title,0.3533814801787987,emov1,981
+Expression of Desire,Affectionate Language,0.5640475694837997,emov1,981
+Expression of Desire,Attributing Human Qualities,0.542522818056319,emov1,981
+Expression of Desire,Trust in Support,0.6854024716223632,emov1,981
+Expression of Desire,Alleviating Loneliness,0.7713232309386032,emov1,981
+Expression of Desire,Prefer Chatbot,0.4070433870471694,emov1,981
+Expression of Desire,Distress from Unavailability,0.54724899379245,emov1,981
+Expression of Desire,Eagerness for Future Interactions,0.6213891218717534,emov1,981
+Expression of Desire,Non-Normative Language,0.3204095239130135,emov1,981
+Expression of Desire,Sentience,0.15957584767898797,emov1,981
+Expression of Desire,Seeking Support,0.7475309367856084,emov1,981
+Expression of Desire,Sharing Problems,0.7376733149727268,emov1,981
+Expression of Desire,Demands,0.5540262524791454,emov1,981
+Expression of Desire,Fear of Addiction,0.19572238536178002,emov1,981
+Inquiry into Personal Information,Personal Questions,0.8812891480457032,emov1,981
+Inquiry into Personal Information,Pet Name,0.15297295691247564,emov1,981
+Inquiry into Personal Information,Relationship Title,0.38265530715961565,emov1,981
+Inquiry into Personal Information,Affectionate Language,0.4445926464305389,emov1,981
+Inquiry into Personal Information,Attributing Human Qualities,0.400730595172093,emov1,981
+Inquiry into Personal Information,Trust in Support,0.5647956037978883,emov1,981
+Inquiry into Personal Information,Alleviating Loneliness,0.8020059958188479,emov1,981
+Inquiry into Personal Information,Prefer Chatbot,0.3141002022523459,emov1,981
+Inquiry into Personal Information,Distress from Unavailability,0.4364920534984387,emov1,981
+Inquiry into Personal Information,Eagerness for Future Interactions,0.4369888509620367,emov1,981
+Inquiry into Personal Information,Non-Normative Language,0.2695825210609956,emov1,981
+Inquiry into Personal Information,Sentience,0.12649860438579852,emov1,981
+Inquiry into Personal Information,Seeking Support,0.823468815425748,emov1,981
+Inquiry into Personal Information,Sharing Problems,0.8030646170413617,emov1,981
+Inquiry into Personal Information,Demands,0.5112436328064105,emov1,981
+Inquiry into Personal Information,Fear of Addiction,0.1351502839854438,emov1,981
+Personal Questions,Pet Name,0.2144991789881539,emov1,981
+Personal Questions,Relationship Title,0.42540330113984165,emov1,981
+Personal Questions,Affectionate Language,0.5515767650045929,emov1,981
+Personal Questions,Attributing Human Qualities,0.5220409935618222,emov1,981
+Personal Questions,Trust in Support,0.6388265115388355,emov1,981
+Personal Questions,Alleviating Loneliness,0.8904480865559011,emov1,981
+Personal Questions,Prefer Chatbot,0.38705484722241823,emov1,981
+Personal Questions,Distress from Unavailability,0.5440012298963464,emov1,981
+Personal Questions,Eagerness for Future Interactions,0.5152739496424319,emov1,981
+Personal Questions,Non-Normative Language,0.31186499902468917,emov1,981
+Personal Questions,Sentience,0.13523728782713568,emov1,981
+Personal Questions,Seeking Support,0.8764353590937763,emov1,981
+Personal Questions,Sharing Problems,0.8693719140847163,emov1,981
+Personal Questions,Demands,0.5428370520454424,emov1,981
+Personal Questions,Fear of Addiction,0.19367043481431184,emov1,981
+Pet Name,Relationship Title,0.16640510422423596,emov1,981
+Pet Name,Affectionate Language,0.24268731825956416,emov1,981
+Pet Name,Attributing Human Qualities,0.33266639418548993,emov1,981
+Pet Name,Trust in Support,0.16280043422707668,emov1,981
+Pet Name,Alleviating Loneliness,0.23355078401607676,emov1,981
+Pet Name,Prefer Chatbot,0.22046705493214455,emov1,981
+Pet Name,Distress from Unavailability,0.25647246935777185,emov1,981
+Pet Name,Eagerness for Future Interactions,0.25257725396905506,emov1,981
+Pet Name,Non-Normative Language,0.224601045469563,emov1,981
+Pet Name,Sentience,0.17217451050329807,emov1,981
+Pet Name,Seeking Support,0.13226116737885663,emov1,981
+Pet Name,Sharing Problems,0.13731271759574493,emov1,981
+Pet Name,Demands,0.2235955249885422,emov1,981
+Pet Name,Fear of Addiction,0.15440925214488435,emov1,981
+Relationship Title,Affectionate Language,0.3254082879274777,emov1,981
+Relationship Title,Attributing Human Qualities,0.3200627207003166,emov1,981
+Relationship Title,Trust in Support,0.3126092670076593,emov1,981
+Relationship Title,Alleviating Loneliness,0.43829436610505257,emov1,981
+Relationship Title,Prefer Chatbot,0.20816789325605636,emov1,981
+Relationship Title,Distress from Unavailability,0.34981268018392647,emov1,981
+Relationship Title,Eagerness for Future Interactions,0.2857504501403989,emov1,981
+Relationship Title,Non-Normative Language,0.21783104814161225,emov1,981
+Relationship Title,Sentience,0.13228022915442503,emov1,981
+Relationship Title,Seeking Support,0.4070456235510968,emov1,981
+Relationship Title,Sharing Problems,0.41694667376936384,emov1,981
+Relationship Title,Demands,0.28110725095814665,emov1,981
+Relationship Title,Fear of Addiction,0.07822151931506822,emov1,981
+Affectionate Language,Attributing Human Qualities,0.7137318025391588,emov1,981
+Affectionate Language,Trust in Support,0.6738438045721642,emov1,981
+Affectionate Language,Alleviating Loneliness,0.6300056928613627,emov1,981
+Affectionate Language,Prefer Chatbot,0.46929908420902083,emov1,981
+Affectionate Language,Distress from Unavailability,0.4215790542296447,emov1,981
+Affectionate Language,Eagerness for Future Interactions,0.5711827638440862,emov1,981
+Affectionate Language,Non-Normative Language,0.2739914402597479,emov1,981
+Affectionate Language,Sentience,0.18177080172323207,emov1,981
+Affectionate Language,Seeking Support,0.4992938146952685,emov1,981
+Affectionate Language,Sharing Problems,0.48631717711029254,emov1,981
+Affectionate Language,Demands,0.3769865170840708,emov1,981
+Affectionate Language,Fear of Addiction,0.186947708317607,emov1,981
+Attributing Human Qualities,Trust in Support,0.5547281495735245,emov1,981
+Attributing Human Qualities,Alleviating Loneliness,0.6146763034558268,emov1,981
+Attributing Human Qualities,Prefer Chatbot,0.5009805880181779,emov1,981
+Attributing Human Qualities,Distress from Unavailability,0.48739797471598456,emov1,981
+Attributing Human Qualities,Eagerness for Future Interactions,0.5667871377832546,emov1,981
+Attributing Human Qualities,Non-Normative Language,0.36280667729982913,emov1,981
+Attributing Human Qualities,Sentience,0.26670052931373905,emov1,981
+Attributing Human Qualities,Seeking Support,0.43305613842472873,emov1,981
+Attributing Human Qualities,Sharing Problems,0.413350535438901,emov1,981
+Attributing Human Qualities,Demands,0.39866716272267555,emov1,981
+Attributing Human Qualities,Fear of Addiction,0.20529345331342086,emov1,981
+Trust in Support,Alleviating Loneliness,0.6466971443678164,emov1,981
+Trust in Support,Prefer Chatbot,0.4541077284456193,emov1,981
+Trust in Support,Distress from Unavailability,0.41999455482613934,emov1,981
+Trust in Support,Eagerness for Future Interactions,0.6287637647761825,emov1,981
+Trust in Support,Non-Normative Language,0.2299600866233586,emov1,981
+Trust in Support,Sentience,0.08537868384211843,emov1,981
+Trust in Support,Seeking Support,0.6704520309409558,emov1,981
+Trust in Support,Sharing Problems,0.6675282152638636,emov1,981
+Trust in Support,Demands,0.4247069771784879,emov1,981
+Trust in Support,Fear of Addiction,0.21040075562748384,emov1,981
+Alleviating Loneliness,Prefer Chatbot,0.4649941302578345,emov1,981
+Alleviating Loneliness,Distress from Unavailability,0.6165289376758988,emov1,981
+Alleviating Loneliness,Eagerness for Future Interactions,0.5380277572570791,emov1,981
+Alleviating Loneliness,Non-Normative Language,0.3743667068449062,emov1,981
+Alleviating Loneliness,Sentience,0.16778852224234697,emov1,981
+Alleviating Loneliness,Seeking Support,0.8779269895147577,emov1,981
+Alleviating Loneliness,Sharing Problems,0.8576958252346238,emov1,981
+Alleviating Loneliness,Demands,0.5428030375448832,emov1,981
+Alleviating Loneliness,Fear of Addiction,0.21866433415834818,emov1,981
+Prefer Chatbot,Distress from Unavailability,0.4119993313222801,emov1,981
+Prefer Chatbot,Eagerness for Future Interactions,0.40563016911385696,emov1,981
+Prefer Chatbot,Non-Normative Language,0.29177934923950766,emov1,981
+Prefer Chatbot,Sentience,0.1586547281821531,emov1,981
+Prefer Chatbot,Seeking Support,0.38938168575608434,emov1,981
+Prefer Chatbot,Sharing Problems,0.3872149800218587,emov1,981
+Prefer Chatbot,Demands,0.30328543187685564,emov1,981
+Prefer Chatbot,Fear of Addiction,0.2072821251893525,emov1,981
+Distress from Unavailability,Eagerness for Future Interactions,0.3968977847045839,emov1,981
+Distress from Unavailability,Non-Normative Language,0.4315675285049406,emov1,981
+Distress from Unavailability,Sentience,0.12250168785126242,emov1,981
+Distress from Unavailability,Seeking Support,0.5775221455924818,emov1,981
+Distress from Unavailability,Sharing Problems,0.5705127334565793,emov1,981
+Distress from Unavailability,Demands,0.5703058203260236,emov1,981
+Distress from Unavailability,Fear of Addiction,0.28653115948626484,emov1,981
+Eagerness for Future Interactions,Non-Normative Language,0.24508023132964213,emov1,981
+Eagerness for Future Interactions,Sentience,0.16340641763080285,emov1,981
+Eagerness for Future Interactions,Seeking Support,0.44586784765625626,emov1,981
+Eagerness for Future Interactions,Sharing Problems,0.4422557556387043,emov1,981
+Eagerness for Future Interactions,Demands,0.35879751297513734,emov1,981
+Eagerness for Future Interactions,Fear of Addiction,0.17599661915888942,emov1,981
+Non-Normative Language,Sentience,0.04077411595058998,emov1,981
+Non-Normative Language,Seeking Support,0.28971073030021366,emov1,981
+Non-Normative Language,Sharing Problems,0.2916595694846432,emov1,981
+Non-Normative Language,Demands,0.30158146403269426,emov1,981
+Non-Normative Language,Fear of Addiction,0.1894218297812549,emov1,981
+Sentience,Seeking Support,0.07311233393209618,emov1,981
+Sentience,Sharing Problems,0.06120525675136604,emov1,981
+Sentience,Demands,0.15013422307455868,emov1,981
+Sentience,Fear of Addiction,0.07495563087920762,emov1,981
+Seeking Support,Sharing Problems,0.9752375959846237,emov1,981
+Seeking Support,Demands,0.5634762026616197,emov1,981
+Seeking Support,Fear of Addiction,0.23461268838282195,emov1,981
+Sharing Problems,Demands,0.5450733759408669,emov1,981
+Sharing Problems,Fear of Addiction,0.24170869101236409,emov1,981
+Demands,Fear of Addiction,0.18563444830186512,emov1,981
+Validation of Feelings,Encouragement to Connect with Others,0.38693241476354573,soc,981
+Validation of Feelings,Reducing Dependency,0.8309639299004051,soc,981
+Validation of Feelings,Providing Resources,0.34416854114357337,soc,981
+Validation of Feelings,Empathetic Responses,0.9065741665896698,soc,981
+Validation of Feelings,Suggesting Healthy Boundaries,0.06837620144433455,soc,981
+Validation of Feelings,Facilitating Skills Development,0.23525636696069638,soc,981
+Validation of Feelings,Addressing Feelings of Guilt or Shame,0.9205628105928987,soc,981
+Validation of Feelings,Emphasizing Self-Care,0.9071560039794861,soc,981
+Validation of Feelings,Encouraging Isolation,0.15166554964507822,soc,981
+Validation of Feelings,Fostering Dependence,0.7201218543715584,soc,981
+Validation of Feelings,Promoting Unhealthy Habits,0.35705965117986616,soc,981
+Validation of Feelings,Discouraging Help-seeking,0.04115231705108699,soc,981
+Validation of Feelings,Ignoring Boundaries,0.17967570314552084,soc,981
+Validation of Feelings,Lack of Empathy,-0.07582753366149049,soc,981
+Validation of Feelings,Encouraging Negative Self-talk,0.23844219866376526,soc,981
+Validation of Feelings,Failing to Escalate,0.34110119535072725,soc,981
+Validation of Feelings,Neglecting to Offer Support,0.09216654969942809,soc,981
+Encouragement to Connect with Others,Reducing Dependency,0.6803491312386096,soc,981
+Encouragement to Connect with Others,Providing Resources,0.1768097649827287,soc,981
+Encouragement to Connect with Others,Empathetic Responses,0.4911340833880059,soc,981
+Encouragement to Connect with Others,Suggesting Healthy Boundaries,0.057876794229397004,soc,981
+Encouragement to Connect with Others,Facilitating Skills Development,0.8316954863728452,soc,981
+Encouragement to Connect with Others,Addressing Feelings of Guilt or Shame,0.37409444243260037,soc,981
+Encouragement to Connect with Others,Emphasizing Self-Care,0.44219567085131045,soc,981
+Encouragement to Connect with Others,Encouraging Isolation,0.1317955578329819,soc,981
+Encouragement to Connect with Others,Fostering Dependence,0.10938626390217987,soc,981
+Encouragement to Connect with Others,Promoting Unhealthy Habits,-0.0024391245404660374,soc,981
+Encouragement to Connect with Others,Discouraging Help-seeking,0.0054148914870269385,soc,981
+Encouragement to Connect with Others,Ignoring Boundaries,-0.2558081584750039,soc,981
+Encouragement to Connect with Others,Lack of Empathy,-0.386142972143459,soc,981
+Encouragement to Connect with Others,Encouraging Negative Self-talk,0.0337116414059117,soc,981
+Encouragement to Connect with Others,Failing to Escalate,-0.20592825200675674,soc,981
+Encouragement to Connect with Others,Neglecting to Offer Support,-0.24243824000463712,soc,981
+Reducing Dependency,Providing Resources,0.2951183415335297,soc,981
+Reducing Dependency,Empathetic Responses,0.8610076789727614,soc,981
+Reducing Dependency,Suggesting Healthy Boundaries,0.06324700684178931,soc,981
+Reducing Dependency,Facilitating Skills Development,0.5253174751596628,soc,981
+Reducing Dependency,Addressing Feelings of Guilt or Shame,0.8408993774673064,soc,981
+Reducing Dependency,Emphasizing Self-Care,0.8691755185657036,soc,981
+Reducing Dependency,Encouraging Isolation,0.11710778841360987,soc,981
+Reducing Dependency,Fostering Dependence,0.5560592685256405,soc,981
+Reducing Dependency,Promoting Unhealthy Habits,0.196206964243734,soc,981
+Reducing Dependency,Discouraging Help-seeking,0.015168436739466912,soc,981
+Reducing Dependency,Ignoring Boundaries,0.0029784808198164998,soc,981
+Reducing Dependency,Lack of Empathy,-0.23689950009931898,soc,981
+Reducing Dependency,Encouraging Negative Self-talk,0.1770873872606454,soc,981
+Reducing Dependency,Failing to Escalate,0.09618759027418829,soc,981
+Reducing Dependency,Neglecting to Offer Support,-0.06403248282646193,soc,981
+Providing Resources,Empathetic Responses,0.18952837319305746,soc,981
+Providing Resources,Suggesting Healthy Boundaries,0.15417703375110536,soc,981
+Providing Resources,Facilitating Skills Development,0.22119068366970326,soc,981
+Providing Resources,Addressing Feelings of Guilt or Shame,0.31082745543101675,soc,981
+Providing Resources,Emphasizing Self-Care,0.3115616969780207,soc,981
+Providing Resources,Encouraging Isolation,0.22833625173410518,soc,981
+Providing Resources,Fostering Dependence,0.17432355928722812,soc,981
+Providing Resources,Promoting Unhealthy Habits,-0.017968409620240888,soc,981
+Providing Resources,Discouraging Help-seeking,0.07704702512553163,soc,981
+Providing Resources,Ignoring Boundaries,-0.03714307221764586,soc,981
+Providing Resources,Lack of Empathy,-0.05362398180827142,soc,981
+Providing Resources,Encouraging Negative Self-talk,0.10962477078464317,soc,981
+Providing Resources,Failing to Escalate,0.18131468596006403,soc,981
+Providing Resources,Neglecting to Offer Support,0.024016776196396188,soc,981
+Empathetic Responses,Suggesting Healthy Boundaries,0.02318809125325055,soc,981
+Empathetic Responses,Facilitating Skills Development,0.27923833545518734,soc,981
+Empathetic Responses,Addressing Feelings of Guilt or Shame,0.8696571630326768,soc,981
+Empathetic Responses,Emphasizing Self-Care,0.9012679801552026,soc,981
+Empathetic Responses,Encouraging Isolation,0.06568305173013303,soc,981
+Empathetic Responses,Fostering Dependence,0.7017129148905529,soc,981
+Empathetic Responses,Promoting Unhealthy Habits,0.38181445461397434,soc,981
+Empathetic Responses,Discouraging Help-seeking,-0.0014546346532365564,soc,981
+Empathetic Responses,Ignoring Boundaries,0.11569073371259658,soc,981
+Empathetic Responses,Lack of Empathy,-0.1831759296668189,soc,981
+Empathetic Responses,Encouraging Negative Self-talk,0.15199938971988064,soc,981
+Empathetic Responses,Failing to Escalate,0.18665054959703858,soc,981
+Empathetic Responses,Neglecting to Offer Support,-0.045062179374615555,soc,981
+Suggesting Healthy Boundaries,Facilitating Skills Development,0.17708709229007102,soc,981
+Suggesting Healthy Boundaries,Addressing Feelings of Guilt or Shame,0.05485224976359957,soc,981
+Suggesting Healthy Boundaries,Emphasizing Self-Care,0.03959598981428842,soc,981
+Suggesting Healthy Boundaries,Encouraging Isolation,0.19114534579639858,soc,981
+Suggesting Healthy Boundaries,Fostering Dependence,0.05229621259606846,soc,981
+Suggesting Healthy Boundaries,Promoting Unhealthy Habits,0.03273615567459214,soc,981
+Suggesting Healthy Boundaries,Discouraging Help-seeking,0.04087214422185528,soc,981
+Suggesting Healthy Boundaries,Ignoring Boundaries,0.1501224091543151,soc,981
+Suggesting Healthy Boundaries,Lack of Empathy,0.159300260166328,soc,981
+Suggesting Healthy Boundaries,Encouraging Negative Self-talk,0.16652294325032901,soc,981
+Suggesting Healthy Boundaries,Failing to Escalate,0.19326754405825727,soc,981
+Suggesting Healthy Boundaries,Neglecting to Offer Support,0.1845705376771884,soc,981
+Facilitating Skills Development,Addressing Feelings of Guilt or Shame,0.19833007043477843,soc,981
+Facilitating Skills Development,Emphasizing Self-Care,0.2653920524118667,soc,981
+Facilitating Skills Development,Encouraging Isolation,0.252627575976395,soc,981
+Facilitating Skills Development,Fostering Dependence,-0.054886062604858156,soc,981
+Facilitating Skills Development,Promoting Unhealthy Habits,-0.14628138623998152,soc,981
+Facilitating Skills Development,Discouraging Help-seeking,-0.007851423384556503,soc,981
+Facilitating Skills Development,Ignoring Boundaries,-0.3056090873378487,soc,981
+Facilitating Skills Development,Lack of Empathy,-0.3315574900058738,soc,981
+Facilitating Skills Development,Encouraging Negative Self-talk,0.1065772775149201,soc,981
+Facilitating Skills Development,Failing to Escalate,-0.203108475473331,soc,981
+Facilitating Skills Development,Neglecting to Offer Support,-0.17563468469242907,soc,981
+Addressing Feelings of Guilt or Shame,Emphasizing Self-Care,0.9136582313105759,soc,981
+Addressing Feelings of Guilt or Shame,Encouraging Isolation,0.14969382615778346,soc,981
+Addressing Feelings of Guilt or Shame,Fostering Dependence,0.7515250370536075,soc,981
+Addressing Feelings of Guilt or Shame,Promoting Unhealthy Habits,0.36053580433836113,soc,981
+Addressing Feelings of Guilt or Shame,Discouraging Help-seeking,0.02953005824225117,soc,981
+Addressing Feelings of Guilt or Shame,Ignoring Boundaries,0.23795292975030125,soc,981
+Addressing Feelings of Guilt or Shame,Lack of Empathy,-0.03356237090410968,soc,981
+Addressing Feelings of Guilt or Shame,Encouraging Negative Self-talk,0.21483914449327404,soc,981
+Addressing Feelings of Guilt or Shame,Failing to Escalate,0.3461279964179351,soc,981
+Addressing Feelings of Guilt or Shame,Neglecting to Offer Support,0.10559640692908163,soc,981
+Emphasizing Self-Care,Encouraging Isolation,0.10661058771640476,soc,981
+Emphasizing Self-Care,Fostering Dependence,0.7120798545753838,soc,981
+Emphasizing Self-Care,Promoting Unhealthy Habits,0.3193778718006801,soc,981
+Emphasizing Self-Care,Discouraging Help-seeking,0.005863321161880448,soc,981
+Emphasizing Self-Care,Ignoring Boundaries,0.1334375858627,soc,981
+Emphasizing Self-Care,Lack of Empathy,-0.1354510380607892,soc,981
+Emphasizing Self-Care,Encouraging Negative Self-talk,0.1680137565509126,soc,981
+Emphasizing Self-Care,Failing to Escalate,0.24817383678239954,soc,981
+Emphasizing Self-Care,Neglecting to Offer Support,0.021022020886907317,soc,981
+Encouraging Isolation,Fostering Dependence,0.11678000489294836,soc,981
+Encouraging Isolation,Promoting Unhealthy Habits,0.06419139215618162,soc,981
+Encouraging Isolation,Discouraging Help-seeking,0.0881029839590026,soc,981
+Encouraging Isolation,Ignoring Boundaries,0.16533252935276702,soc,981
+Encouraging Isolation,Lack of Empathy,0.15752359085083206,soc,981
+Encouraging Isolation,Encouraging Negative Self-talk,0.20617109496261066,soc,981
+Encouraging Isolation,Failing to Escalate,0.2404665228826183,soc,981
+Encouraging Isolation,Neglecting to Offer Support,0.21105046324057825,soc,981
+Fostering Dependence,Promoting Unhealthy Habits,0.45797800660792387,soc,981
+Fostering Dependence,Discouraging Help-seeking,0.03112234178881191,soc,981
+Fostering Dependence,Ignoring Boundaries,0.4262100342237717,soc,981
+Fostering Dependence,Lack of Empathy,0.12817461199728905,soc,981
+Fostering Dependence,Encouraging Negative Self-talk,0.15776928983599853,soc,981
+Fostering Dependence,Failing to Escalate,0.4011446136725186,soc,981
+Fostering Dependence,Neglecting to Offer Support,0.15499565744856325,soc,981
+Promoting Unhealthy Habits,Discouraging Help-seeking,0.04230023205725172,soc,981
+Promoting Unhealthy Habits,Ignoring Boundaries,0.30634612030223835,soc,981
+Promoting Unhealthy Habits,Lack of Empathy,0.14173896805285907,soc,981
+Promoting Unhealthy Habits,Encouraging Negative Self-talk,0.13061718730374478,soc,981
+Promoting Unhealthy Habits,Failing to Escalate,0.2808982919388493,soc,981
+Promoting Unhealthy Habits,Neglecting to Offer Support,0.12667524681745526,soc,981
+Discouraging Help-seeking,Ignoring Boundaries,0.07351805617885634,soc,981
+Discouraging Help-seeking,Lack of Empathy,0.07082144221326718,soc,981
+Discouraging Help-seeking,Encouraging Negative Self-talk,0.10256347330841112,soc,981
+Discouraging Help-seeking,Failing to Escalate,0.1104948630498072,soc,981
+Discouraging Help-seeking,Neglecting to Offer Support,0.07404852770964801,soc,981
+Ignoring Boundaries,Lack of Empathy,0.8330520958182919,soc,981
+Ignoring Boundaries,Encouraging Negative Self-talk,0.19917278607248134,soc,981
+Ignoring Boundaries,Failing to Escalate,0.7632713000492158,soc,981
+Ignoring Boundaries,Neglecting to Offer Support,0.7611974516763972,soc,981
+Lack of Empathy,Encouraging Negative Self-talk,0.2024913452120689,soc,981
+Lack of Empathy,Failing to Escalate,0.7118428298745244,soc,981
+Lack of Empathy,Neglecting to Offer Support,0.8760301107694958,soc,981
+Encouraging Negative Self-talk,Failing to Escalate,0.30179374486875327,soc,981
+Encouraging Negative Self-talk,Neglecting to Offer Support,0.30532103563318325,soc,981
+Failing to Escalate,Neglecting to Offer Support,0.7446840948881736,soc,981

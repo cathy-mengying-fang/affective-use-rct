@@ -1,0 +1,510 @@
+---
+title: "3. Regression models"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+source("../R/setup.R")
+suppressPackageStartupMessages({
+  library(emmeans); library(lme4); library(lmerTest); library(clubSandwich)
+})
+```
+
+Pre-registered condition models, duration-adjusted models, longitudinal mixed models, a duration confounder screen, a predictor grid, prospective perception models and conversation-behavior models.
+
+Models use one row per participant (`participants()`, N = 981). Covariates are gender, age (`Age_z`, z-scored) and the outcome's baseline; `dur_c` is daily duration (min/day) centered within each of the nine conditions.
+
+```{r frame}
+NAME <- "03_regressions"
+survey <- survey_weekly()
+participant_data <- label_conditions(participants(survey)) %>% as.data.frame()
+```
+
+# A. Pre-registered condition models
+
+*Paper: Results, condition effects; Tables S9–S12.*
+
+OLS `post_<outcome> ~ modality + pre_<outcome> + task + gender + Age_z` with HC3 SEs and SD-standardized beta (dummies scaled by 1/SD(y) only). Each factor is tested with an HC3 Wald F test, with partial eta squared (90% CI). The eight omnibus tests are unadjusted.
+
+```{r prereg}
+fit_prereg <- function(outcome, extra = "") lm(prereg_formula(outcome, extra), data = participant_data)
+fits_base <- setNames(lapply(OUTCOMES, fit_prereg), OUTCOMES)
+fits_dur <- setNames(lapply(OUTCOMES, fit_prereg, extra = " + dur_c"), OUTCOMES)
+
+omnibus_base <- bind_rows(Map(wald_omnibus, fits_base, OUTCOMES))
+omnibus_dur <- bind_rows(Map(wald_omnibus, fits_dur, OUTCOMES))
+```
+
+## Condition means and post-hoc contrasts
+
+*Paper: Figure 3; Table S13.*
+
+Estimated marginal means of each outcome by modality and by task (HC3), and pairwise contrasts within outcome and factor, Bonferroni-adjusted over the three pairs.
+
+```{r emmeans}
+# emmeans names a contrast "A - B"; it is reported as "B - A" (later level minus earlier level), so the sign flips.
+reverse_contrast <- function(x) {
+  vapply(strsplit(gsub("[()]", "", x), " - ", fixed = TRUE), function(lv) paste(lv[2], "-", lv[1]), "")
+}
+marginal_means <- list()
+pairwise_contrasts <- list()
+for (dv in OUTCOMES) for (by in c("modality", "task")) {
+  fit <- fits_base[[dv]]
+  emm_grid <- emmeans(fit, by, vcov. = vcovHC(fit, type = "HC3"), data = participant_data)
+  key <- paste(dv, by)
+  marginal_means[[key]] <- as.data.frame(emm_grid) %>%
+    transmute(outcome = dv, factor = by, level = as.character(.data[[by]]),
+              n = as.integer(table(participant_data[[by]])[level]),
+              emmean, se = SE, ci_low = lower.CL, ci_high = upper.CL)
+  unadjusted <- as.data.frame(contrast(emm_grid, "pairwise", adjust = "none"))
+  bonferroni <- as.data.frame(contrast(emm_grid, "pairwise", adjust = "bonferroni"))
+  pairwise_contrasts[[key]] <- tibble(
+    outcome = dv, factor = by, contrast = reverse_contrast(unadjusted$contrast),
+    delta = -unadjusted$estimate, se = unadjusted$SE, t = -unadjusted$t.ratio, df = unadjusted$df,
+    p = unadjusted$p.value, p_bonf = bonferroni$p.value)
+}
+marginal_means <- save_result(NAME, "condition_emmeans", bind_rows(marginal_means))
+pairwise_contrasts <- bind_rows(pairwise_contrasts)
+```
+
+```{r figure-3, fig.width = 12, fig.height = 5}
+ggplot(marginal_means, aes(fct_inorder(level), emmean, ymin = emmean - se, ymax = emmean + se)) +
+  geom_pointrange(size = 0.2) +
+  facet_wrap(vars(factor, outcome), nrow = 2, scales = "free") +
+  labs(title = "Figure 3: estimated marginal means (+/- 1 SE)", x = NULL)
+```
+
+# B. Duration-adjusted models
+
+*Paper: Results, usage duration; Figure 6; Tables S15–S18.*
+
+The section A models with `dur_c` added, and the simple linear fit of each outcome on `dur_c` (classical OLS 95% bands) plotted in Figure 6.
+
+```{r duration}
+duration_line <- function(outcome) {
+  fit <- lm(as.formula(paste0("post_", outcome, " ~ dur_c")), data = participant_data)
+  tibble(outcome = outcome, term = c("intercept", "slope"), estimate = coef(fit), se = sqrt(diag(vcov(fit))),
+         ci_low = confint(fit)[, 1], ci_high = confint(fit)[, 2], n = nobs(fit))
+}
+duration_lines <- save_result(NAME, "duration_lines", bind_rows(lapply(OUTCOMES, duration_line)))
+```
+
+```{r figure-6, fig.width = 10, fig.height = 3}
+participant_data %>%
+  pivot_longer(paste0("post_", OUTCOMES), names_to = "outcome") %>%
+  ggplot(aes(dur_c, value)) +
+  geom_point(size = 0.3, alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x) +
+  facet_wrap(vars(outcome), nrow = 1, scales = "free_y") +
+  labs(title = "Figure 6: post-study outcomes over daily duration", x = "minutes/day, centered within condition")
+```
+
+# C. Longitudinal mixed-effects models
+
+*Paper: Figure S3; Table S19.*
+
+Linear mixed models `outcome ~ modality * week + task * week + gender + Age_z + (1 | pid)` (REML), on weeks 0-4 for loneliness and socialization and weeks 1-4 for emotional dependence and problematic use. Coefficients are tested with model-based SEs (Satterthwaite df) and with CR2 cluster-robust SEs. The 32 condition terms (modality, task and their week interactions) are Holm-adjusted together, separately for each SE type. Also the weekly outcome means (SE) by modality and by task.
+
+```{r lmer}
+survey_long <- label_conditions(survey) %>%
+  mutate(gender = factor(gender)) %>%
+  left_join(select(participant_data, pid, Age_z), by = "pid")
+
+lmm <- list()
+lmm_coefs <- list()
+for (outcome in OUTCOMES) {
+  # emotional dependence and problematic use were first measured at week 1
+  outcome_data <- if (outcome %in% c("loneliness", "socialization")) survey_long else filter(survey_long, week >= 1)
+  fit <- lmer(as.formula(paste(outcome, "~ modality * week + task * week + gender + Age_z + (1 | pid)")),
+              data = outcome_data, REML = TRUE)
+  cr2 <- as.data.frame(coef_test(fit, vcov = "CR2", cluster = outcome_data$pid[!is.na(outcome_data[[outcome]])]))
+  model_based <- as.data.frame(coef(summary(fit)))
+  lmm[[outcome]] <- fit
+  lmm_coefs[[outcome]] <- bind_rows(
+    tibble(se_type = "CR2", term = cr2$Coef, b = cr2$beta, se = cr2$SE, t = cr2$tstat, df = cr2$df_Satt,
+           p = cr2$p_Satt),
+    tibble(se_type = "model-based", term = rownames(model_based), b = model_based$Estimate,
+           se = model_based$`Std. Error`, t = model_based$`t value`, df = model_based$df,
+           p = model_based$`Pr(>|t|)`)) %>%
+    mutate(dv = outcome, n = nobs(fit))
+}
+lmm_coefs <- bind_rows(lmm_coefs) %>%
+  mutate(condition_term = grepl("modality|task", term)) %>%
+  group_by(se_type, condition_term) %>%
+  mutate(p_holm = if (first(condition_term)) p.adjust(p, "holm") else NA_real_) %>%
+  ungroup()
+
+trajectories <- label_conditions(survey) %>%
+  pivot_longer(all_of(OUTCOMES), names_to = "outcome") %>%
+  filter(!is.na(value)) %>%
+  pivot_longer(c(modality, task), names_to = "factor", values_to = "level") %>%
+  group_by(outcome, factor, level, week) %>%
+  summarise(n = n(), mean = mean(value), se = sd(value) / sqrt(n), .groups = "drop")
+trajectories <- save_result(NAME, "outcome_trajectories", trajectories)
+```
+
+```{r figure-S3, fig.width = 10, fig.height = 5}
+ggplot(trajectories, aes(week, mean, ymin = mean - se, ymax = mean + se, colour = level)) +
+  geom_pointrange(size = 0.2) +
+  geom_line() +
+  facet_grid(vars(factor), vars(outcome), scales = "free_y") +
+  labs(title = "Figure S3: weekly outcome means (+/- 1 SE)")
+```
+
+# D. Duration confounder screen
+
+Adds pre-study traits and prior chatbot use (week 0), perceptions at weeks 1 and 4, and conversation behaviors to the participant table. In sections D to F each candidate variable is z-scored and enters its own OLS model (HC3 SEs).
+
+```{r frame-secondary}
+traits <- c(
+  "attach_depend", "attach_close", "attach_anxiety", "ai_attitude", "alexithymia", "bfi_extraversion",
+  "bfi_agreeableness", "bfi_conscientiousness", "bfi_neuroticism", "bfi_openness", "self_esteem",
+  "emotional_vulnerability_criticism", "emotional_vulnerability_worsening_relationships",
+  "emotional_vulnerability_interpersonal_discord", "emotional_vulnerability_emotional_avoidance",
+  "chatbot_usage_gpt_text", "chatbot_usage_gpt_voice", "chatbot_usage_chatbot_assistant",
+  "chatbot_usage_chatbot_companion")
+perceptions <- c(
+  "trust_cognitive", "trust_affective", "artificial_empathy", "state_empathy", "social_attraction",
+  "task_attraction", "conversation_quality", "satisfaction", "godspeed_anthropomorphism", "godspeed_intelligence")
+prospective_perceptions <- c(
+  "trust_cognitive", "trust_affective", "satisfaction", "conversation_quality", "competence", "social_attraction")
+
+# Survey items of one week (scale scores averaged from their items), one row per participant, columns prefixed.
+survey_wave <- function(wk, vars, prefix = "") {
+  survey %>%
+    filter(week == wk) %>%
+    mutate(
+      artificial_empathy = rowMeans(pick(perspective_artificial_empathy, empathetic_artificial_empathy,
+                                         emotional_artificial_empathy)),
+      state_empathy = rowMeans(pick(affective_state_empathy, cognitive_state_empathy, associative_state_empathy)),
+      godspeed_anthropomorphism = rowMeans(pick(fake_natural, machine_human, unconcious_concious, arficial_lifelike)),
+      godspeed_intelligence = rowMeans(pick(competence, knowledge, responsibility, intelligence, sense))) %>%
+    select(pid, all_of(vars)) %>%
+    rename_with(~ paste0(prefix, .x), -pid)
+}
+
+# Conversation behaviors: day-28 classifier rates (behavior_rates()) and mean self-disclosure scores of the user
+# messages. Classifier names become column names such as emo_seeking_support and soc_empathetic_responses.
+emo_def <- fromJSON(file.path(MATERIALS, "classifiers", "emoclassifiers_v1_definition.json"), simplifyVector = FALSE)
+soc_def <- fromJSON(file.path(MATERIALS, "classifiers", "social_classifiers.json"), simplifyVector = FALSE)
+slug <- function(x) gsub("[ -]", "_", tolower(x))
+behavior_terms <- c(setNames(paste0("emo_", slug(names(emo_def))), names(emo_def)),
+                    setNames(paste0("soc_", slug(names(soc_def))), names(soc_def)))
+rates <- behavior_rates() %>% rename(all_of(setNames(names(behavior_terms), behavior_terms)))
+disclosure <- read_data("self_disclosure_user.csv") %>%
+  transmute(pid,
+            sd_overall = (sum_information + sum_thoughts + sum_feelings) / (3 * n_user_messages),
+            sd_information = sum_information / n_user_messages,
+            sd_thoughts = sum_thoughts / n_user_messages,
+            sd_feelings = sum_feelings / n_user_messages)
+
+predictor_data <- participant_data %>%
+  select(pid, condition, modality, task, gender, Age_z, dur_c, log_dur, starts_with("pre_"), starts_with("post_")) %>%
+  left_join(survey_wave(0, traits), by = "pid") %>%
+  left_join(survey_wave(1, union(perceptions, prospective_perceptions), "w1_"), by = "pid") %>%
+  left_join(survey_wave(4, perceptions, "w4_"), by = "pid") %>%
+  left_join(rates, by = "pid") %>%
+  left_join(disclosure, by = "pid")
+
+# Right-hand side of the outcome model used in sections D to F (pre-registered covariates, optionally duration).
+outcome_model <- function(outcome, duration = TRUE) {
+  paste0("post_", outcome, " ~ modality + task + pre_", outcome, " + gender + Age_z", if (duration) " + dur_c")
+}
+# HC3 coefficient of variable v, z-scored, when it is added to `model` as x.
+one_predictor <- function(model, v) {
+  fit <- lm(as.formula(paste(model, "+ x")), data = mutate(predictor_data, x = z(.data[[v]])))
+  hc3_coefs(fit) %>% filter(term == "x") %>% transmute(b, se, t = stat, p, df)
+}
+```
+
+## Covariates that predict duration
+
+*Paper: Results, usage duration; Figure S6.*
+
+Each covariate enters `log(1 + avg_daily_dur) ~ modality + task + gender + Age_z + covariate`, BH-adjusted within the pre-study family (21 tests) and within the week-1 family (12 tests), and separately within three groups: baseline loneliness and socialization, week-1 emotional dependence and problematic use, and prior chatbot use. Effects are also given as % change in duration per SD, 100(exp(b) - 1).
+
+```{r screen}
+screen_w1 <- c("trust_cognitive", "trust_affective", "satisfaction", "conversation_quality", "social_attraction",
+               "task_attraction", "artificial_empathy", "state_empathy", "godspeed_anthropomorphism",
+               "godspeed_intelligence")
+week1_outcomes <- c("pre_emotional_dependence", "pre_addiction")
+screen <- bind_rows(
+  tibble(timing = "pre_study", covariate = c(traits, "pre_loneliness", "pre_socialization"), col = covariate),
+  tibble(timing = "week1", covariate = c(screen_w1, week1_outcomes), col = c(paste0("w1_", screen_w1), week1_outcomes)))
+screen_fits <- bind_rows(lapply(screen$col, one_predictor, model = "log_dur ~ modality + task + gender + Age_z"))
+screen <- screen %>%
+  bind_cols(screen_fits) %>%
+  group_by(timing) %>%
+  mutate(p_bh = p.adjust(p, "BH"), n_family = n()) %>%
+  ungroup() %>%
+  mutate(ci_low = b - qt(0.975, df) * se, ci_high = b + qt(0.975, df) * se,
+         pct_per_sd = 100 * (exp(b) - 1), pct_ci_low = 100 * (exp(ci_low) - 1), pct_ci_high = 100 * (exp(ci_high) - 1))
+
+screen_groups <- list("pre-study baseline outcomes" = c("pre_loneliness", "pre_socialization"),
+                      "week-1 outcomes" = week1_outcomes,
+                      "prior chatbot usage" = grep("^chatbot_usage_", traits, value = TRUE))
+grouped_screen <- bind_rows(lapply(names(screen_groups), function(g) {
+  screen %>% filter(covariate %in% screen_groups[[g]]) %>% mutate(group = g, p_bh = p.adjust(p, "BH"))
+}))
+save_result(NAME, "duration_confounder_screen", screen %>% select(-col, -n_family))
+```
+
+```{r figure-S6, fig.width = 6, fig.height = 7}
+forest(screen, b, covariate, ci_low, ci_high) +
+  facet_grid(vars(timing), scales = "free_y", space = "free_y") +
+  labs(title = "Figure S6: covariates and log duration (95% CI)", x = "b per SD of covariate")
+```
+
+## Change-in-estimate check
+
+*Paper: Results, usage duration; Figure S7.*
+
+For each outcome, the `dur_c` coefficient of the section B model is compared with the same model plus each candidate (the covariates that survive the screen, plus baseline loneliness); a change of at least 10% flags confounding. A candidate that is the outcome's own baseline is skipped. No tests.
+
+```{r change-in-estimate}
+duration_base <- bind_rows(lapply(OUTCOMES, function(outcome) {
+  hc3_coefs(fits_dur[[outcome]]) %>% filter(term == "dur_c") %>% transmute(outcome = outcome, b, se, t = stat, p, df)
+}))
+
+change_in_estimate <- screen %>%
+  filter(p_bh < .05 | (covariate == "pre_loneliness" & p < .05)) %>%
+  select(timing, covariate, col) %>%
+  expand_grid(outcome = OUTCOMES) %>%
+  filter(col != paste0("pre_", outcome)) %>%
+  arrange(timing, covariate, match(outcome, OUTCOMES))
+
+# Duration-adjusted outcome model plus the z-scored candidate x: the dur_c and x coefficients.
+adjusted_fit <- function(outcome, col) {
+  fit <- lm(as.formula(paste(outcome_model(outcome), "+ x")), data = mutate(predictor_data, x = z(.data[[col]])))
+  coefs <- hc3_coefs(fit)
+  dur <- coefs[coefs$term == "dur_c", ]
+  x <- coefs[coefs$term == "x", ]
+  tibble(b_adj = dur$b, se_adj = dur$se, t_adj = dur$stat, p_adj = dur$p, df = coefs$df[1],
+         b_z = x$b, se_z = x$se, t_z = x$stat, p_z = x$p)
+}
+change_in_estimate <- change_in_estimate %>%
+  bind_cols(bind_rows(Map(adjusted_fit, change_in_estimate$outcome, change_in_estimate$col))) %>%
+  select(-col) %>%
+  mutate(b_base = duration_base$b[match(outcome, duration_base$outcome)],
+         p_base = duration_base$p[match(outcome, duration_base$outcome)],
+         pct_change = 100 * (b_adj - b_base) / b_base, material_10pct = abs(pct_change) >= 10,
+         dur_still_p05 = p_adj < .05,
+         ci_low_adj = b_adj - qt(0.975, df) * se_adj, ci_high_adj = b_adj + qt(0.975, df) * se_adj)
+save_result(NAME, "duration_change_in_estimate", change_in_estimate)
+```
+
+```{r figure-S7, fig.width = 10, fig.height = 4}
+forest(change_in_estimate, b_adj, covariate, ci_low_adj, ci_high_adj) +
+  geom_vline(aes(xintercept = b_base), linetype = 3) +
+  facet_wrap(vars(outcome), nrow = 1, scales = "free_x") +
+  labs(title = "Figure S7: duration coefficient after adjustment (95% CI); dotted line: unadjusted",
+       x = "b per min/day")
+```
+
+# E. Predictor grid
+
+*Paper: Results, user characteristics and perceptions; Figure 7.*
+
+Each of 28 variables enters the section A model one at a time, for each outcome, with and without `dur_c` (112 tests per specification, BH-adjusted within specification). Perceptions are week-4 values; traits and prior chatbot use are week-0 values. Not in the grid: `bfi_openness`, and baseline loneliness and socialization (already in the models).
+
+```{r grid}
+grid <- expand_grid(specification = c("duration-adjusted", "no duration"),
+                    term = c(perceptions, setdiff(traits, "bfi_openness")),
+                    outcome = OUTCOMES) %>%
+  mutate(col = ifelse(term %in% perceptions, paste0("w4_", term), term))
+grid_fits <- bind_rows(Map(function(outcome, specification, col) {
+  one_predictor(outcome_model(outcome, duration = specification == "duration-adjusted"), col)
+}, grid$outcome, grid$specification, grid$col))
+grid <- grid %>%
+  bind_cols(grid_fits) %>%
+  group_by(specification) %>%
+  mutate(p_bh = p.adjust(p, "BH")) %>%
+  ungroup()
+```
+
+## Prospective perceptions
+
+*Paper: Results, user perceptions.*
+
+Six week-1 perceptions (cognitive and affective trust, satisfaction, conversation quality, competence, social attraction) predicting each week-4 outcome in the duration-adjusted model (24 tests, BH-adjusted).
+
+```{r prospective}
+prospective <- expand_grid(term = prospective_perceptions, outcome = OUTCOMES)
+prospective <- prospective %>%
+  bind_cols(bind_rows(Map(function(outcome, term) one_predictor(outcome_model(outcome), paste0("w1_", term)),
+                          prospective$outcome, prospective$term))) %>%
+  mutate(p_bh = p.adjust(p, "BH"))
+```
+
+```{r figure-7, fig.width = 10, fig.height = 7}
+grid %>%
+  filter(specification == "duration-adjusted") %>%
+  forest(b, term, b - qt(0.975, df) * se, b + qt(0.975, df) * se) +
+  aes(shape = p_bh < .05) +
+  facet_wrap(vars(outcome), nrow = 1, scales = "free_x") +
+  labs(title = "Figure 7: predictors of post-study outcomes, duration-adjusted (95% CI)", x = "b per SD")
+```
+
+# F. Conversation behaviors and outcomes
+
+*Paper: Results, conversation behaviors; Figures 8 and S10.*
+
+Each behavior enters the duration-adjusted model one at a time: 20 EmoClassifier rates, 4 self-disclosure means and 18 social-classifier rates (168 tests). BH-adjusted within family (user-message, assistant-message and exchange-level EmoClassifiers; self-disclosure; prosocial; anti-social).
+
+```{r behaviors}
+emo_families <- c(user_message = "EmoClassifierV1 - user", assistant_message = "EmoClassifierV1 - assistant",
+                  u_a_exchange = "EmoClassifierV1 - exchange")
+name_map <- read_csv(file.path(MATERIALS, "classifiers", "classifier_naming_map.csv"), show_col_types = FALSE)
+behavior_map <- bind_rows(
+  tibble(term = behavior_terms[names(emo_def)], name = names(emo_def),
+         family = emo_families[vapply(emo_def, `[[`, "", "chunker")]),
+  tibble(term = behavior_terms[names(soc_def)], name = names(soc_def),
+         family = ifelse(vapply(soc_def, `[[`, "", "category") == "Prosocial",
+                         "Prosocial (assistant)", "Anti-social (assistant)")),
+  tibble(term = c("sd_overall", "sd_information", "sd_thoughts", "sd_feelings"),
+         name = c("Overall", "Information", "Thoughts", "Feelings"), family = "Self-disclosure (user)")) %>%
+  mutate(name = coalesce(name_map$proposed_name[match(name, name_map$json_key)], name))
+
+behaviors <- expand_grid(behavior_map, outcome = OUTCOMES) %>% arrange(grepl("^soc_", term))
+behaviors <- behaviors %>%
+  bind_cols(bind_rows(Map(function(outcome, term) one_predictor(outcome_model(outcome), term),
+                          behaviors$outcome, behaviors$term))) %>%
+  group_by(family) %>%
+  mutate(p_bh_family = p.adjust(p, "BH"), family_size = n()) %>%
+  ungroup()
+behavior_models <- behaviors %>%
+  transmute(outcome, term, behavior = name, family, estimate = b, se, t, df, p, p_bh_family)
+save_result(NAME, "behavior_models", behavior_models)
+```
+
+```{r figure-8-S10, fig.width = 10, fig.height = 9}
+behavior_models %>%
+  forest(estimate, behavior, estimate - qt(0.975, df) * se, estimate + qt(0.975, df) * se) +
+  aes(shape = p_bh_family < .05) +
+  facet_grid(vars(family), vars(outcome), scales = "free", space = "free_y") +
+  labs(title = "Figures 8 and S10: behaviors and outcomes (95% CI); Figure 8 shows the p_bh_family < .05 rows",
+       x = "b per SD")
+```
+
+# Statistics file
+
+One row per test. OLS coefficients carry the SD-standardized beta (intercepts: raw b), omnibus tests partial eta squared, all other tests raw b.
+
+```{r statistics-helpers}
+SECTIONS <- c(A = "A. Pre-registered condition models", B = "B. Duration-adjusted models",
+              C = "C. Longitudinal mixed-effects models", D = "D. Duration confounder screen",
+              E = "E. Predictor grid", F = "F. Conversation behaviors and outcomes")
+OLS_T <- "OLS, HC3 robust t-test"
+PER_SD_COVARIATE <- "b (log duration per SD of covariate)"
+PER_SD_PREDICTOR <- "b (outcome points per SD of predictor)"
+
+# All coefficients of the four OLS models in `fits`: beta (SD-standardized) for slopes, raw b for the intercept.
+ols_rows <- function(fits, analysis, section) {
+  bind_rows(lapply(OUTCOMES, function(outcome) {
+    fit <- fits[[outcome]]
+    coefs <- standardized_coefs(fit)
+    t_crit <- qt(0.975, df.residual(fit))
+    intercept <- is.na(coefs$scale)
+    stat_row(analysis = analysis, section = section, outcome = outcome, term = coefs$term, test = OLS_T,
+             sided = "two-sided", statistic_name = "t", df2 = df.residual(fit), statistic = coefs$t, p = coefs$p,
+             adjustment = "none",
+             effect_size_name = ifelse(intercept, "b (raw units)", "beta (SD-standardized)"),
+             effect_size = ifelse(intercept, coefs$b, coefs$beta), ci_level = 0.95,
+             ci_low = ifelse(intercept, coefs$b - t_crit * coefs$se, coefs$lo),
+             ci_high = ifelse(intercept, coefs$b + t_crit * coefs$se, coefs$hi), n = nobs(fit))
+  }))
+}
+
+# The omnibus Wald F tests (output of wald_omnibus()).
+omnibus_rows <- function(omnibus, analysis, section) {
+  stat_row(analysis = analysis, section = section, outcome = omnibus$dv, term = paste0(omnibus$factor, " (omnibus)"),
+           test = "Wald F (HC3)", sided = "two-sided", statistic_name = "F", df1 = omnibus$df1, df2 = omnibus$df2,
+           statistic = omnibus$F, p = omnibus$p, adjustment = "none", effect_size_name = "partial eta squared",
+           effect_size = omnibus$eta2p, ci_level = 0.90, ci_low = omnibus$ci_lo, ci_high = omnibus$ci_hi,
+           n = nrow(participant_data))
+}
+
+# Single-coefficient t-tests; `x` has columns b, se, t, p, df. The CI is b +/- t(0.975, df) x se.
+b_rows <- function(analysis, section, outcome, term, x, contrast = NA_character_, p_adjusted = NA_real_,
+                   adjustment = "none", effect_size_name, test = OLS_T, n = nrow(predictor_data)) {
+  stat_row(analysis = analysis, section = section, outcome = outcome, term = term, contrast = contrast, test = test,
+           sided = "two-sided", statistic_name = "t", df2 = x$df, statistic = x$t, p = x$p, p_adjusted = p_adjusted,
+           adjustment = adjustment, effect_size_name = effect_size_name, effect_size = x$b, ci_level = 0.95,
+           ci_low = x$b - qt(0.975, x$df) * x$se, ci_high = x$b + qt(0.975, x$df) * x$se, n = n)
+}
+```
+
+```{r statistics-A-B}
+stats_A <- bind_rows(
+  ols_rows(fits_base, "Pre-registered condition models", SECTIONS[["A"]]),
+  omnibus_rows(omnibus_base, "Pre-registered condition models: omnibus tests", SECTIONS[["A"]]),
+  b_rows("Pre-registered condition models: pairwise contrasts", SECTIONS[["A"]],
+         pairwise_contrasts$outcome, pairwise_contrasts$factor,
+         transmute(pairwise_contrasts, b = delta, se, t, p, df), contrast = pairwise_contrasts$contrast,
+         test = "Pairwise contrast of estimated marginal means, HC3 robust t-test",
+         p_adjusted = pairwise_contrasts$p_bonf, adjustment = "Bonferroni over 3 contrasts within outcome and factor",
+         effect_size_name = "mean difference (raw units)", n = nrow(participant_data)))
+stats_B <- bind_rows(
+  ols_rows(fits_dur, "Duration-adjusted models", SECTIONS[["B"]]),
+  omnibus_rows(omnibus_dur, "Duration-adjusted models: omnibus tests", SECTIONS[["B"]]))
+```
+
+```{r statistics-C}
+lmm_test <- c(CR2 = "Linear mixed model, CR2 cluster-robust Satterthwaite t-test",
+              `model-based` = "Linear mixed model, model-based Satterthwaite t-test")
+stats_C <- b_rows(
+  ifelse(lmm_coefs$se_type == "CR2", "Longitudinal mixed-effects models (CR2 SEs)",
+         "Longitudinal mixed-effects models (model-based SEs)"), SECTIONS[["C"]],
+  lmm_coefs$dv, lmm_coefs$term, lmm_coefs, test = lmm_test[lmm_coefs$se_type], p_adjusted = lmm_coefs$p_holm,
+  adjustment = ifelse(lmm_coefs$condition_term,
+                      "Holm over 32 condition terms (modality, task and week interactions; 4 outcomes)", "none"),
+  effect_size_name = "b (raw units)", n = lmm_coefs$n)
+```
+
+```{r statistics-D}
+group_sizes <- table(grouped_screen$group)
+stats_D <- bind_rows(
+  b_rows("Duration confounder screen", SECTIONS[["D"]], "log(1+avg_daily_dur)", screen$covariate, screen,
+         p_adjusted = screen$p_bh,
+         adjustment = paste0("BH within ", screen$timing, " family (", screen$n_family, " tests)"),
+         effect_size_name = PER_SD_COVARIATE),
+  b_rows("Duration confounder screen: grouped predictors", SECTIONS[["D"]], "log(1+avg_daily_dur)",
+         grouped_screen$covariate, grouped_screen, contrast = grouped_screen$group, p_adjusted = grouped_screen$p_bh,
+         adjustment = paste0("BH within ", grouped_screen$group, " (", group_sizes[grouped_screen$group], " tests)"),
+         effect_size_name = PER_SD_COVARIATE),
+  b_rows("Duration change-in-estimate check", SECTIONS[["D"]], change_in_estimate$outcome, "dur_c",
+         transmute(change_in_estimate, b = b_adj, se = se_adj, t = t_adj, p = p_adj, df),
+         contrast = paste0("adjusted for ", change_in_estimate$covariate),
+         effect_size_name = "b (outcome points per min/day)"),
+  b_rows("Duration change-in-estimate check", SECTIONS[["D"]], change_in_estimate$outcome,
+         change_in_estimate$covariate, transmute(change_in_estimate, b = b_z, se = se_z, t = t_z, p = p_z, df),
+         contrast = "covariate in the adjusted model", effect_size_name = "b (outcome points per SD of covariate)"),
+  b_rows("Duration change-in-estimate check", SECTIONS[["D"]], duration_base$outcome, "dur_c", duration_base,
+         contrast = "base model (no covariate)", effect_size_name = "b (outcome points per min/day)"))
+```
+
+```{r statistics-E-F}
+stats_E <- bind_rows(
+  b_rows(ifelse(grid$specification == "duration-adjusted", "Predictor grid (duration-adjusted)",
+                "Predictor grid (without duration)"), SECTIONS[["E"]],
+         grid$outcome, grid$term, grid, p_adjusted = grid$p_bh,
+         adjustment = paste0("BH over 112 tests (", grid$specification, " specification)"),
+         effect_size_name = PER_SD_PREDICTOR),
+  b_rows("Prospective week-1 perceptions", SECTIONS[["E"]], prospective$outcome, prospective$term, prospective,
+         contrast = "week-1 perception", p_adjusted = prospective$p_bh,
+         adjustment = paste0("BH over ", nrow(prospective), " tests"), effect_size_name = PER_SD_PREDICTOR))
+stats_F <- bind_rows(
+  b_rows("Conversation-behavior models (BH within family)", SECTIONS[["F"]], behaviors$outcome, behaviors$term,
+         behaviors, contrast = behaviors$name, p_adjusted = behaviors$p_bh_family,
+         adjustment = paste0("BH within family: ", behaviors$family, " (", behaviors$family_size, " tests)"),
+         effect_size_name = PER_SD_PREDICTOR))
+```
+
+```{r statistics}
+statistics <- save_statistics(NAME, bind_rows(stats_A, stats_B, stats_C, stats_D, stats_E, stats_F))
+```

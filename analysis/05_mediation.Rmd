@@ -1,0 +1,125 @@
+---
+title: "5. Duration mediation"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+source("../R/setup.R")
+library(mediation)
+```
+
+Mediation of the condition effects on each outcome through daily duration, and moderated mediation. Exploratory (not pre-registered).
+
+## Data
+
+One row per participant (`participants()`). The mediator `dur_min` is daily duration (min/day), not centered within condition.
+
+```{r data}
+NAME <- "05_mediation"
+participant_data <- participants()
+# The three pairs of levels of each factor (level2 is the treated level).
+pairs <- bind_rows(lapply(c("modality", "task"), function(f) {
+  as_tibble(t(combn(levels(participant_data[[f]]), 2)), .name_repair = ~ c("level1", "level2")) %>%
+    mutate(factor = f)
+}))
+# Participants of the two levels compared, with treat = 1 for level2.
+pair_data <- function(f, level1, level2) {
+  participant_data %>% filter(.data[[f]] %in% c(level1, level2)) %>% mutate(treat = as.numeric(.data[[f]] == level2))
+}
+label <- function(f, x) ifelse(f == "modality", MODALITY_LABELS[x], TASK_LABELS[x])
+# The formula and data are inlined into the model call because mediate() re-evaluates that call.
+ols <- function(f, d) do.call("lm", list(as.formula(f), data = d))
+```
+
+## Mediation models
+
+*Paper: Methods; Figure S5.*
+
+For each of the 24 pairwise comparisons (4 outcomes x 3 modality pairs and 3 task pairs), `mediation::mediate()` on the participants of the two conditions, with OLS mediator model `dur_min ~ treat + pre_<outcome> + gender + Age_z` and outcome model `post_<outcome> ~ treat + dur_min + pre_<outcome> + gender + Age_z`. In a comparison "A vs B", A is the treated condition. ACME, ADE and total effect with bootstrap percentile 95% CIs and p (1,000 resamples; p = 0 means p < 0.002). ACME and ADE p are Bonferroni-adjusted over the three pairs of a factor within outcome; the total effect is unadjusted.
+
+```{r mediation, cache=TRUE, cache.extra=unname(tools::md5sum(file.path(DATA, "survey_weekly.csv")))}
+set.seed(42)
+mediation_results <- map_dfr(OUTCOMES, function(dv) pmap_dfr(pairs, function(level1, level2, factor) {
+  d <- pair_data(factor, level1, level2)
+  med <- ols(paste0("dur_min ~ treat + pre_", dv, " + gender + Age_z"), d)
+  out <- ols(paste0("post_", dv, " ~ treat + dur_min + pre_", dv, " + gender + Age_z"), d)
+  m <- mediate(med, out, treat = "treat", mediator = "dur_min", boot = TRUE, sims = 1000)
+  tibble(outcome = dv, factor, level1, level2,
+         acme = m$d0, acme_lower = m$d0.ci[1], acme_upper = m$d0.ci[2], acme_p = m$d0.p,
+         ade = m$z0, ade_lower = m$z0.ci[1], ade_upper = m$z0.ci[2], ade_p = m$z0.p,
+         total_effect = m$tau.coef, total_lower = m$tau.ci[1], total_upper = m$tau.ci[2], total_p = m$tau.p,
+         prop_mediated = m$n0, n_obs = nrow(d))
+}))
+```
+
+```{r mediation-results}
+mediation_res <- mediation_results %>%
+  mutate(comparison = paste(label(factor, level2), "vs", label(factor, level1)), .after = factor) %>%
+  dplyr::select(-level1, -level2, -starts_with("total"))
+save_result(NAME, "duration_mediation", mediation_res)
+```
+
+```{r figure-S5, fig.width = 10, fig.height = 5}
+bind_rows(
+  transmute(mediation_res, outcome, contrast = paste0(factor, ": ", comparison), term = "ACME (indirect effect)",
+            est = acme, lo = acme_lower, hi = acme_upper, p = acme_p),
+  transmute(mediation_res, outcome, contrast = paste0(factor, ": ", comparison), term = "ADE (direct effect)",
+            est = ade, lo = ade_lower, hi = ade_upper, p = ade_p)) %>%
+  forest(est, contrast, lo, hi) +
+  aes(shape = pmin(1, 3 * p) < .05) +
+  facet_grid(vars(term), vars(outcome), scales = "free_x") +
+  labs(title = "Figure S5: ACME and ADE through daily duration (95% CI)", x = "outcome units")
+```
+
+## Moderated mediation
+
+*Paper: Methods (computed, not shown as a figure or table).*
+
+Adds `treat x dur_min` to each outcome model, tested with an HC3 t-test and Bonferroni-adjusted as the ACME.
+
+```{r moderated-mediation}
+moderated <- map_dfr(OUTCOMES, function(dv) pmap_dfr(pairs, function(level1, level2, factor) {
+  d <- pair_data(factor, level1, level2)
+  fit <- ols(paste0("post_", dv, " ~ treat * dur_min + pre_", dv, " + gender + Age_z"), d)
+  h <- hc3_coefs(fit) %>% filter(term == "treat:dur_min")
+  tibble(outcome = dv, factor, comparison = paste(label(factor, level2), "vs", label(factor, level1)),
+         interaction = h$b, se = h$se, t = h$stat, df = h$df, p = h$p, n_obs = nrow(d))
+}))
+save_result(NAME, "moderated_mediation", moderated)
+```
+
+## Statistics
+
+```{r statistics}
+bonf <- "Bonferroni x3 (pairwise comparisons within one condition factor and outcome)"
+# One row per effect (ACME or ADE) of each mediation model; both are Bonferroni-adjusted.
+effect_rows <- function(effect, est, lo, hi, p, adj) {
+  mediation_res %>%
+    transmute(outcome, factor, comparison, n_obs, effect = effect, est = {{ est }}, lo = {{ lo }}, hi = {{ hi }},
+              p = {{ p }}, adj = adj)
+}
+mediation_stats <- bind_rows(
+  effect_rows("ACME (indirect effect)", acme, acme_lower, acme_upper, acme_p, TRUE),
+  effect_rows("ADE (direct effect)", ade, ade_lower, ade_upper, ade_p, TRUE)) %>%
+  transmute(analysis = "Duration mediation", section = "Duration mediation", outcome,
+            term = effect, contrast = paste0(factor, ": ", comparison),
+            test = "causal mediation analysis (nonparametric bootstrap, 1,000 resamples, percentile CI)",
+            sided = "two-sided", p, p_adjusted = ifelse(adj, pmin(1, 3 * p), NA_real_),
+            adjustment = ifelse(adj, bonf, "none"),
+            effect_size_name = paste0(effect, ", unstandardized (outcome units)"), effect_size = est,
+            ci_level = 0.95, ci_low = lo, ci_high = hi, n = n_obs)
+moderated_stats <- moderated %>%
+  transmute(analysis = "Moderated mediation", section = "Moderated mediation", outcome,
+            term = "treatment x duration (min/day) interaction", contrast = paste0(factor, ": ", comparison),
+            test = "OLS, HC3 robust t-test", sided = "two-sided", statistic_name = "t", df1 = NA_real_, df2 = df,
+            statistic = t, p, p_adjusted = pmin(1, 3 * p), adjustment = bonf,
+            effect_size_name = "b (outcome units per min/day)", effect_size = interaction,
+            ci_level = 0.95, ci_low = interaction - qt(0.975, df) * se, ci_high = interaction + qt(0.975, df) * se,
+            n = n_obs)
+statistics <- save_statistics(NAME, bind_rows(mediation_stats, moderated_stats))
+```

@@ -1,0 +1,25 @@
+outcome,contrast,term,MDE_nom,MDE_bonf
+loneliness,mod_NV_vs_Text,modality: Neutral voice vs Text,0.25,0.25
+loneliness,mod_EV_vs_Text,modality: Engaging voice vs Text,0.25,0.25
+loneliness,mod_EV_vs_NV,modality: Engaging voice vs Neutral voice,0.25,0.3
+loneliness,task_NP_vs_No,task: Non-personal vs Open-ended,0.25,0.3
+loneliness,task_P_vs_No,task: Personal vs Open-ended,0.25,0.3
+loneliness,task_P_vs_NP,task: Personal vs Non-personal,0.25,0.3
+socialization,mod_NV_vs_Text,modality: Neutral voice vs Text,0.25,0.3
+socialization,mod_EV_vs_Text,modality: Engaging voice vs Text,0.25,0.25
+socialization,mod_EV_vs_NV,modality: Engaging voice vs Neutral voice,0.25,0.3
+socialization,task_NP_vs_No,task: Non-personal vs Open-ended,0.25,0.25
+socialization,task_P_vs_No,task: Personal vs Open-ended,0.25,0.3
+socialization,task_P_vs_NP,task: Personal vs Non-personal,0.25,0.3
+emotional_dependence,mod_NV_vs_Text,modality: Neutral voice vs Text,0.25,0.25
+emotional_dependence,mod_EV_vs_Text,modality: Engaging voice vs Text,0.25,0.3
+emotional_dependence,mod_EV_vs_NV,modality: Engaging voice vs Neutral voice,0.25,0.3
+emotional_dependence,task_NP_vs_No,task: Non-personal vs Open-ended,0.25,0.3
+emotional_dependence,task_P_vs_No,task: Personal vs Open-ended,0.25,0.3
+emotional_dependence,task_P_vs_NP,task: Personal vs Non-personal,0.25,0.3
+addiction,mod_NV_vs_Text,modality: Neutral voice vs Text,0.25,0.3
+addiction,mod_EV_vs_Text,modality: Engaging voice vs Text,0.25,0.3
+addiction,mod_EV_vs_NV,modality: Engaging voice vs Neutral voice,0.25,0.3
+addiction,task_NP_vs_No,task: Non-personal vs Open-ended,0.25,0.25
+addiction,task_P_vs_No,task: Personal vs Open-ended,0.25,0.3
+addiction,task_P_vs_NP,task: Personal vs Non-personal,0.25,0.3
