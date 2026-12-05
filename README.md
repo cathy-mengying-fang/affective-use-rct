@@ -52,4 +52,4 @@ re-identify participants or link the data to other sources.
 
 ## Citation and license
 
-Citation: [`CITATION.cff`](CITATION.cff). License: TBD.
+Citation: [`CITATION.cff`](CITATION.cff). License: code under MIT ([`LICENSE`](LICENSE)); data and outputs under CC BY 4.0 ([`LICENSE-data.md`](LICENSE-data.md)).
